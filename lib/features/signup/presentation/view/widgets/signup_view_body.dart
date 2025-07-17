@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:markiti_store/core/widgets/custom_button.dart';
 import 'package:markiti_store/core/widgets/custom_text_form_filed.dart';
 
 class SignupViewBody extends StatelessWidget {
@@ -95,6 +96,24 @@ class SignupViewBody extends StatelessWidget {
               suffixIcon: Icons.visibility_off_outlined,
             ),
             const SizedBox(height: 16),
+            CustomButton(
+              text: "Sign Up",
+              color: const Color(0xFF3F80FF),
+              textColor: Colors.white,
+              onPressed: () {},
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Or Continue With',
+              style: TextStyle(
+                color: const Color(0xFF51526B) /* navy */,
+                fontSize: 12,
+                fontFamily: 'Poppins',
+                fontWeight: FontWeight.w400,
+                height: 1.34,
+              ),
+            ),
+            const SizedBox(height: 24),
           ],
         ),
       ),

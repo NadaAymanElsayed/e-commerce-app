@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:markiti_store/core/constants/text_styles/app_text_style.dart';
 
 class CustomTextFormFiled extends StatelessWidget {
   const CustomTextFormFiled({
@@ -32,12 +33,7 @@ class CustomTextFormFiled extends StatelessWidget {
         hintText: hintText,
         prefixIcon: prefixIcon,
         suffixIcon: IconButton(onPressed: onPressed, icon: Icon(suffixIcon)),
-        hintStyle: TextStyle(
-          color: const Color(0xFF999999),
-          fontSize: 16,
-          fontWeight: FontWeight.w400,
-          height: 1.40,
-        ),
+        hintStyle: AppTextStyles.regular16,
       ),
     );
   }

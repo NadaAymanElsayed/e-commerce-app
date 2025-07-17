@@ -5,12 +5,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/constants/colors/app_colors.dart';
 import '../../../../core/constants/text_styles/app_text_style.dart';
 import '../../manager/home_cubit/home_cubit.dart';
-import 'banner_carousel_widget.dart';
-import 'category_list_widget.dart';
-import 'custom_home_app_bar.dart';
-import 'product_grid_widget.dart';
-import 'search_bar_widget.dart';
-import 'section_header_widget.dart';
+import 'sections/home_app_bar_section.dart';
+import 'sections/home_banners_section.dart';
+import 'sections/home_best_for_you_section.dart';
+import 'sections/home_brands_section.dart';
+import 'sections/home_buy_again_section.dart';
+import 'sections/home_categories_section.dart';
+import 'sections/home_popular_products_section.dart';
+import 'sections/home_search_section.dart';
 
 class HomeViewBody extends StatelessWidget {
   const HomeViewBody({super.key});
@@ -30,45 +32,49 @@ class HomeViewBody extends StatelessWidget {
             ),
           );
         } else if (state is HomeSuccess) {
-          return SafeArea(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 10.h),
-                  const CustomHomeAppBar(),
-                  SizedBox(height: 15.h),
-                  const SearchBarWidget(),
-                  SizedBox(height: 14.h),
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(child: SizedBox(height: 40.h)),
 
-                  const BannerCarouselWidget(),
-                  SizedBox(height: 14.h),
+              const HomeAppBarSection(),
+              SliverToBoxAdapter(child: SizedBox(height: 14.h)),
 
-                  SectionHeaderWidget(
-                    title: 'Popular Products',
-                    onSeeAllPressed: () {
-                      print('See all popular products pressed!');
-                    },
-                  ),
-                  SizedBox(height: 8.h),
-                  const ProductGridWidget(),
-                  SizedBox(height: 14.h),
-                  SectionHeaderWidget(
-                    title: 'Categories',
-                    onSeeAllPressed: () {
-                      print('See all categories pressed!');
-                    },
-                  ),
-                  SizedBox(height: 8.h),
-                  const CategoryListWidget(),
-                  SizedBox(height: 25.h),
-                ],
-              ),
-            ),
+              const HomeSearchSection(),
+              SliverToBoxAdapter(child: SizedBox(height: 14.h)),
+
+              SliverToBoxAdapter(
+                child: const HomeBannersSection(),
+              ), // Banners section inside SliverToBoxAdapter
+              SliverToBoxAdapter(child: SizedBox(height: 14.h)),
+
+              SliverToBoxAdapter(
+                child: const HomePopularProductsSection(),
+              ), // Popular products section
+              SliverToBoxAdapter(child: SizedBox(height: 14.h)),
+
+              SliverToBoxAdapter(
+                child: const HomeCategoriesSection(),
+              ), // Categories section
+              SliverToBoxAdapter(child: SizedBox(height: 14.h)),
+
+              SliverToBoxAdapter(
+                child: const HomeBestForYouSection(),
+              ), // Best For You section
+              SliverToBoxAdapter(child: SizedBox(height: 14.h)),
+
+              SliverToBoxAdapter(
+                child: const HomeBrandsSection(),
+              ), // Brands section
+              SliverToBoxAdapter(child: SizedBox(height: 14.h)),
+
+              SliverToBoxAdapter(
+                child: const HomeBuyAgainSection(),
+              ), // Buy Again section
+              SliverToBoxAdapter(child: SizedBox(height: 20.h)), // مسافة أخيرة
+            ],
           );
         }
-        return const SizedBox.shrink(); // Fallback
+        return const SizedBox.shrink();
       },
     );
   }

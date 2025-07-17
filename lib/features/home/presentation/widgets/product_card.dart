@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/colors/app_colors.dart';
 import '../../../../core/constants/text_styles/app_text_style.dart';
-import 'product_grid_widget.dart'; // استيراد موديل Product
+import '../../domain/models/product.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
@@ -36,16 +36,19 @@ class ProductCard extends StatelessWidget {
           children: [
             Expanded(
               child: Center(
-                child: Image.network(
-                  product.imageUrl,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Icon(
-                      Icons.image_not_supported,
-                      size: 50.w,
-                      color: AppColors.grey,
-                    );
-                  },
+                child: Container(
+                  color: AppColors.lightBlue900,
+                  child: Image.network(
+                    product.imageUrl,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Icon(
+                        Icons.image_not_supported,
+                        size: 50.w,
+                        color: AppColors.grey,
+                      );
+                    },
+                  ),
                 ),
               ),
             ),

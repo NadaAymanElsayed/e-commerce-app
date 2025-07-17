@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:markiti_store/features/auth/login/login.dart';
 
 import '../../features/splash/presentation/view/splash_view.dart'; // عشان نستخدم MaterialPageRoute أو Widgets
 
@@ -13,18 +14,18 @@ abstract class AppRoutes {
 }
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: AppRoutes.splash, // هنبدأ من شاشة الـ Splash
+  initialLocation: AppRoutes.login, // هنبدأ من شاشة الـ Splash
   routes: [
     GoRoute(
       path: AppRoutes.splash,
       name: AppRoutes.splash,
       builder: (context, state) => const SplashView(),
     ),
-    // GoRoute(
-    //   path: AppRoutes.login,
-    //   name: AppRoutes.login,
-    //   builder: (context, state) => const LoginView(),
-    // ),
+     GoRoute(
+       path: AppRoutes.login,
+       name: AppRoutes.login,
+       builder: (context, state) => const LoginScreen(),
+     ),
     // GoRoute(
     //   path: AppRoutes.login,
     //   name: AppRoutes.login,

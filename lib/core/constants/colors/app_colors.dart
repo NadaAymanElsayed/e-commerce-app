@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color primary = Color(0xFF6200EE); // مثال للون أساسي
+  static const Color primary = Color(0xFF3F80FF); // مثال للون أساسي
   static const Color accent = Color(0xFF03DAC6); // مثال للون ثانوي
   static const Color white = Colors.white;
   static const Color black = Colors.black;
@@ -23,6 +23,7 @@ class AppColors {
   static const Color darkBlue500 = Color(0xFF0041BF); // لون أزرق داكن فاتح
   static const Color darkBlue200 = Color(0xFF0056FE);
   static const Color darkBlue100 = Color(0xFF3F80FF); // لون أزرق داكن جداً
+  static const Color borderGray = Color(0xB2B2CCFF);
 
   // ممكن تضيف الألوان اللي في تصميم Figma هنا
 }

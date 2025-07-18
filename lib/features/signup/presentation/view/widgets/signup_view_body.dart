@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:markiti_store/core/constants/text_styles/app_text_style.dart';
 import 'package:markiti_store/core/utils/app_validators.dart';
 import 'package:markiti_store/core/widgets/custom_button.dart';
+import 'package:markiti_store/core/widgets/custom_icon_button.dart';
 import 'package:markiti_store/core/widgets/custom_text_form_filed.dart';
-import 'package:markiti_store/features/signup/presentation/view/widgets/signup_ways.dart';
 
 class SignupViewBody extends StatefulWidget {
   const SignupViewBody({super.key});
@@ -13,7 +14,6 @@ class SignupViewBody extends StatefulWidget {
 }
 
 class _SignupViewBodyState extends State<SignupViewBody> {
-
   final _formKey = GlobalKey<FormState>();
 
   final nameController = TextEditingController();
@@ -38,9 +38,7 @@ class _SignupViewBodyState extends State<SignupViewBody> {
   }
 
   void _onSubmit() {
-    if (_formKey.currentState?.validate() ?? false) {
-
-    }
+    if (_formKey.currentState?.validate() ?? false) {}
   }
 
   @override
@@ -137,7 +135,28 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                 const SizedBox(height: 16),
                 Text('Or Continue With', style: AppTextStyles.regular12),
                 const SizedBox(height: 20),
-                const SignupWays(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CustomIconButton(
+                      onPressed: () {},
+                      icon: FontAwesomeIcons.google,
+                      color: Color(0xFF001640),
+                    ),
+                    const SizedBox(width: 16),
+                    CustomIconButton(
+                      onPressed: () {},
+                      icon: FontAwesomeIcons.apple,
+                      color: Color(0xFF001640),
+                    ),
+                    const SizedBox(width: 16),
+                    CustomIconButton(
+                      onPressed: () {},
+                      icon: FontAwesomeIcons.facebook,
+                      color: Color(0xFF001640),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

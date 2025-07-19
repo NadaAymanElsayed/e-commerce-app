@@ -76,6 +76,32 @@ class AppTextStyles {
     color: AppColors.white,
   );
 
+
+
+  static TextStyle buttonTextMedium = TextStyle(
+    fontFamily: interFont,
+    fontSize: 18.sp,
+    fontWeight: FontWeight.w500, // Medium
+    color: AppColors.white,
+  );
+
+
+  static TextStyle textSmall = TextStyle(
+    fontFamily: interFont,
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400, // Medium
+    color: AppColors.grey,
+  );
+
+
+  static TextStyle textBtnStyle = TextStyle(
+
+    fontFamily: interFont,
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w500, // Medium
+    color: AppColors.primary,
+  );
+
   // --- AppBar Titles ---
   static TextStyle appBarTitle = TextStyle(
     fontFamily: plusJakartaSansFont,

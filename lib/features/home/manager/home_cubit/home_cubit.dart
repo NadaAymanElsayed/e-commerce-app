@@ -1,28 +1,54 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../domain/models/product.dart';
+import '../../domain/repositories/product_repository.dart';
+
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  // final HomeRepository _homeRepository;
-  // HomeCubit(this._homeRepository) : super(HomeInitial());
-  HomeCubit() : super(HomeInitial());
+  final ProductRepository _productRepository;
+  HomeCubit(this._productRepository) : super(HomeInitial());
 
   // GET DATA
   Future<void> fetchHomeData() async {
-    emit(HomeLoading()); // ابدأ بحالة تحميل
+    emit(HomeLoading());
 
     try {
       // final categories = await _homeRepository.getCategories();
       // final banners = await _homeRepository.getBanners();
-      // final popularProducts = await _homeRepository.getPopularProducts();
+      final popularProducts = await _productRepository.getPopularProducts();
+      final bestForYouProducts = await _productRepository
+          .getBestForYouProducts();
 
       // To take there time to get data
       await Future.delayed(const Duration(seconds: 1));
 
-      emit(const HomeSuccess());
+      emit(
+        HomeSuccess(
+          popularProducts: popularProducts,
+          bestForYouProducts: bestForYouProducts,
+          // banners: banners,
+          // categories: categories,
+          // brands: brands,
+        ),
+      );
     } catch (e) {
       emit(HomeError(e.toString()));
+    }
+  }
+
+  // ADD PRODUCT
+  // دالة جديدة لإضافة منتج
+  Future<void> addNewProduct(Product product) async {
+    emit(HomeLoading()); // ممكن تعمل State جديد زي HomeAddingProduct
+    try {
+      await _productRepository.addProduct(product);
+      // بعد الإضافة، ممكن تعمل reload للداتا عشان تظهر المنتجات الجديدة
+      await fetchHomeData(); // ده هيعمل emit لـ HomeSuccess جديد بالمنتج المضاف
+      print('Product added successfully and data reloaded!');
+    } catch (e) {
+      emit(HomeError('Failed to add product: ${e.toString()}'));
     }
   }
 }

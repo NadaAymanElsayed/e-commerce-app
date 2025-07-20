@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -40,7 +41,9 @@ class HomePopularProductsSection extends StatelessWidget {
                 child: SectionHeaderWidget(
                   title: 'Popular Products',
                   onSeeAllPressed: () {
-                    print('See all popular products pressed!');
+                    if (kDebugMode) {
+                      print('See all popular products pressed!');
+                    }
                   },
                 ),
               ),

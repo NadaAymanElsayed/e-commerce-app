@@ -15,5 +15,5 @@ class BottomNavInitial extends BottomNavState {
 }
 
 class BottomNavChanged extends BottomNavState {
-  const BottomNavChanged(int newIndex) : super(newIndex);
+  const BottomNavChanged(super.newIndex);
 }

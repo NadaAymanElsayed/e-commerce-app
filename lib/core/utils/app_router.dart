@@ -10,6 +10,11 @@ abstract class AppRoutes {
   static const String login = '/login';
   static const String homeLayout = '/homeLayout';
   static const String productDetails = '/productDetails';
+  static const String popularProducts = '/popularProducts';
+  static const String categories = '/categories';
+  static const String bestForYou = '/bestForYou';
+  static const String buyAgain = '/buyAgain';
+  static const String brands = '/brands';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -31,6 +36,46 @@ final GoRouter appRouter = GoRouter(
           builder: (context, state) {
             // final product = state.extra;
             return const Text('Product Details Page Placeholder');
+          },
+        ),
+        GoRoute(
+          path: 'popularProducts',
+          name: AppRoutes.popularProducts,
+          builder: (context, state) {
+            // final product = state.extra;
+            return const Text('Popular Product Page Placeholder');
+          },
+        ),
+        GoRoute(
+          path: 'categories',
+          name: AppRoutes.categories,
+          builder: (context, state) {
+            // final product = state.extra;
+            return const Text('Categories Page Placeholder');
+          },
+        ),
+        GoRoute(
+          path: 'bestForYou',
+          name: AppRoutes.bestForYou,
+          builder: (context, state) {
+            // final product = state.extra;
+            return const Text('Best For You Page Placeholder');
+          },
+        ),
+        GoRoute(
+          path: 'brands',
+          name: AppRoutes.brands,
+          builder: (context, state) {
+            // final product = state.extra;
+            return const Text('Brands Page Placeholder');
+          },
+        ),
+        GoRoute(
+          path: 'buyAgain',
+          name: AppRoutes.buyAgain,
+          builder: (context, state) {
+            // final product = state.extra;
+            return const Text('buyAgain Page Placeholder');
           },
         ),
       ],

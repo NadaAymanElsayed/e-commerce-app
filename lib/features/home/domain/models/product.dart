@@ -7,7 +7,7 @@ class Product extends Equatable {
   final String imageUrl;
   final double rating;
   final int reviewsCount;
-  final bool isFavorite; // ممكن تضيفها لو فيه خاصية favorites
+  final bool isFavorite;
 
   const Product({
     required this.id,
@@ -18,8 +18,28 @@ class Product extends Equatable {
     this.reviewsCount = 0,
     this.isFavorite = false,
   });
+  Map<String, dynamic> toJson() {
+    return {
+      'title': title,
+      'price': price,
+      'image': imageUrl,
+      'rating': rating,
+      'reviewsCount': reviewsCount,
+      'isFavorite': isFavorite,
+    };
+  }
 
-  // لإضافة خاصية الكوبي مع تغيير بعض الخصائص (مفيدة جداً)
+  factory Product.fromFirestore(Map<String, dynamic> data, String id) {
+    return Product(
+      id: id.hashCode,
+      title: data['title'] as String,
+      price: (data['price'] as num).toDouble(),
+      imageUrl: data['image'] as String,
+      rating: (data['rating'] as num).toDouble(),
+      reviewsCount: data['reviewsCount'] as int,
+      isFavorite: data['isFavorite'] ?? false,
+    );
+  }
   Product copyWith({
     int? id,
     String? title,

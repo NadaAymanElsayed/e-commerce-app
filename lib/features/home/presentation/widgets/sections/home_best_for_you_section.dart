@@ -12,7 +12,7 @@ class HomeBestForYouSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) =>
-          current is HomeSuccess ||
+      current is HomeSuccess ||
           current is HomeLoading ||
           current is HomeError,
       builder: (context, state) {

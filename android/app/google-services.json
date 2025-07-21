@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1088669249923",
+    "project_id": "marketi-1becb",
+    "storage_bucket": "marketi-1becb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1088669249923:android:ea1a47996769e08859c6b6",
+        "android_client_info": {
+          "package_name": "com.example.markiti_store"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1088669249923-v8j3etkjrrd01uubh18v4dt9dbandp7s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCim6659eBUvJtDPty3DJ8MaETtoiIPU6Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1088669249923-v8j3etkjrrd01uubh18v4dt9dbandp7s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

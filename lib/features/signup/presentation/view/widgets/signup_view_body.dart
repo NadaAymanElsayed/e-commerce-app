@@ -126,6 +126,7 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                   },
                 ),
                 const SizedBox(height: 16),
+
                 CustomButton(
                   onPressed: _onSubmit,
                   text: "Sign Up",
@@ -133,8 +134,10 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                   textColor: Colors.white,
                 ),
                 const SizedBox(height: 16),
+
                 Text('Or Continue With', style: AppTextStyles.regular12),
                 const SizedBox(height: 20),
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -144,12 +147,14 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                       color: Color(0xFF001640),
                     ),
                     const SizedBox(width: 16),
+
                     CustomIconButton(
                       onPressed: () {},
                       icon: FontAwesomeIcons.apple,
                       color: Color(0xFF001640),
                     ),
                     const SizedBox(width: 16),
+
                     CustomIconButton(
                       onPressed: () {},
                       icon: FontAwesomeIcons.facebook,

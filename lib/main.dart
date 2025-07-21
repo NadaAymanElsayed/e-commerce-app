@@ -1,5 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:markiti_store/core/services/custom_bloc_observer.dart';
 import 'package:markiti_store/core/services/get_it_service.dart';
 import 'package:markiti_store/firebase_options.dart';
 import 'features/signup/presentation/view/signup_view.dart';
@@ -7,6 +9,7 @@ import 'features/signup/presentation/view/signup_view.dart';
 void main() async {
 
   setupGetIt();
+  Bloc.observer = CustomBlocObserver();
 
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

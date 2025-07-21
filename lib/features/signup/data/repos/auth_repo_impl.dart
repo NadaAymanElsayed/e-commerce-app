@@ -9,6 +9,7 @@ import 'package:markiti_store/core/utils/backend_endpoint.dart';
 import 'package:markiti_store/features/signup/data/models/user_model.dart';
 import 'package:markiti_store/features/signup/domain/entities/user_entity.dart';
 import 'package:markiti_store/features/signup/domain/repos/auth_repo.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthRepoImpl extends AuthRepo {
   final FirebaseAuthServices firebaseAuthServices;
@@ -29,33 +30,55 @@ class AuthRepoImpl extends AuthRepo {
   }) async {
 
     try {
-      var user = await firebaseAuthServices.createUserWithEmailAndPassword(
+      final user = await firebaseAuthServices.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
 
-      var userEntity = UserModel.fromFirebaseUser(user);
+      final userEntity = UserModel.fromFirebaseUser(
+        user: user,
+        fullName: fullName,
+        userName: userName,
+        phone: phone,
+      );
 
       await addUserDate(user: userEntity);
 
       return right(userEntity);
 
+    } on FirebaseAuthException catch (e) {
+
+      log('FirebaseAuthException: ${e.message}');
+      return left(ServerFailure(e.message ?? 'Authentication failed'));
+
     } on CustomExceptions catch (e) {
+
       return left(ServerFailure(e.message));
 
     } catch (e) {
 
-      log('Exception in AuthRepoImpl.createUserWithEmailAndPassword: ${e.toString()}');
+      log(
+          'Exception in AuthRepoImpl.createUserWithEmailAndPassword: ${e.toString()}'
+      );
 
       return left(ServerFailure('An error occurred, please try again later.'));
     }
   }
 
   @override
-  Future addUserDate({required UserEntity user}) async {
-    await databaseService.addData(
-      path: BackendEndpoint.addUserData,
-      data: user.toMap(),
-    );
+  Future<void> addUserDate({required UserEntity user}) async {
+    try {
+      await databaseService.addData(
+        path: BackendEndpoint.addUserData,
+        data: user.toMap(),
+        documentId: user.uId,
+      );
+    } catch (e) {
+
+      log('Error adding user data: $e');
+
+      throw CustomExceptions(message: 'Failed to save user data');
+
+    }
   }
 }

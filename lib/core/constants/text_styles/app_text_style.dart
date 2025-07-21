@@ -54,9 +54,9 @@ class AppTextStyles {
   // مثلاً: Product Prices (16px Bold)
   static TextStyle priceBold = TextStyle(
     fontFamily: interFont,
-    fontSize: 16.sp,
-    fontWeight: FontWeight.w700, // Bold
-    color: AppColors.primary, // أو أي لون خاص بالأسعار
+    fontSize: 13.sp,
+    fontWeight: FontWeight.w300, // Bold
+    color: AppColors.black,
   );
 
   // --- Small Text / Captions (نصوص صغيرة، زي التواريخ، تفاصيل بسيطة) ---

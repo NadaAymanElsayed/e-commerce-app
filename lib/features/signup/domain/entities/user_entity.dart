@@ -12,4 +12,15 @@ class UserEntity {
     required this.phone,
     required this.email,
   });
+
+
+  toMap() {
+    return {
+      'uId': uId,
+      'fullName': fullName,
+      'userName': userName,
+      'phone': phone,
+      'email': email,
+    };
+  }
 }

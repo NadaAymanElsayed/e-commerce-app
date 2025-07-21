@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -16,6 +17,9 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
+        if (kDebugMode) {
+          print('Product ${product.title} tapped!');
+        }
         log('Product ${product.title} tapped!');
         // context.goNamed(AppRoutes.productDetails, extra: product);
       },

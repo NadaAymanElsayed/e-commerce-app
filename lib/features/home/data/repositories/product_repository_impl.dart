@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../../core/utils/backend_endpoint.dart';
 import '../../domain/models/product.dart';
@@ -33,6 +34,9 @@ class ProductRepositoryImpl implements ProductRepository {
         );
       }).toList();
     } catch (e) {
+      if (kDebugMode) {
+        print('Error getting popular products: $e');
+      }
       log('Error getting popular products: $e');
       // We can throw an exception here
       throw Exception('Failed to load popular products from Firebase.');
@@ -51,6 +55,13 @@ class ProductRepositoryImpl implements ProductRepository {
       await _firestore
           .collection('products')
           .add(product.toJson()); // هنا بنستخدم toJson()
+      if (kDebugMode) {
+        print('Product added successfully to Firestore!');
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error adding product to Firestore: $e');
+      }
       log('Product added successfully to Firestore!');
     } catch (e) {
       log('Error adding product to Firestore: $e');

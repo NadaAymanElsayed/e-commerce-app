@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -54,6 +55,9 @@ class BannerCarouselWidget extends StatelessWidget {
         final banner = dummyBanners[index];
         return GestureDetector(
           onTap: () {
+            if (kDebugMode) {
+              print('Banner ${banner.title ?? banner.imageUrl} tapped!');
+            }
             log('Banner ${banner.title ?? banner.imageUrl} tapped!');
             // if (banner.targetRoute != null) {
             //   context.go(banner.targetRoute!);

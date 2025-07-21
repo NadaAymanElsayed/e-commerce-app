@@ -80,11 +80,11 @@ class HomeViewBody extends StatelessWidget {
                       // هنا بننشئ منتج Dummy عشان نضيفه
                       final newProduct = Product(
                         id: DateTime.now().millisecondsSinceEpoch,
-                        title: 'New Test Product from Flutter',
-                        price: 123.45,
+                        title: 'Test New One Again',
+                        price: 99.45,
                         imageUrl: 'https://via.placeholder.com/150',
-                        rating: 4.0,
-                        reviewsCount: 10,
+                        rating: 3.2,
+                        reviewsCount: 109,
                       );
                       // Add the new product to Firebase using the Cubit
                       context.read<HomeCubit>().addNewProduct(newProduct);

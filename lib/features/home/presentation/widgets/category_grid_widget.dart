@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -46,6 +47,9 @@ class CategoryGridWidget extends StatelessWidget {
         final category = dummyCategories[index];
         return GestureDetector(
           onTap: () {
+            if (kDebugMode) {
+              print('Category ${category.name} tapped!');
+            }
             log('Category ${category.name} tapped!');
           },
           child: Column(

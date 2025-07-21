@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -19,6 +20,9 @@ class HomeBrandsSection extends StatelessWidget {
           child: SectionHeaderWidget(
             title: 'Brands',
             onSeeAllPressed: () {
+              if (kDebugMode) {
+                print('See all brands pressed!');
+              }
               log('See all brands pressed!');
             },
           ),

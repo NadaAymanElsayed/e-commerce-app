@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -25,6 +26,9 @@ class BrandListWidget extends StatelessWidget {
             padding: EdgeInsets.only(right: 15.w),
             child: GestureDetector(
               onTap: () {
+                if (kDebugMode) {
+                  print('Brand ${brand.name} tapped!');
+                }
                 log('Brand ${brand.name} tapped!');
               },
               child: Column(

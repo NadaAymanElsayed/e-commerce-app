@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -33,6 +34,9 @@ class CustomHomeAppBar extends StatelessWidget {
               color: AppColors.black,
             ),
             onPressed: () {
+              if (kDebugMode) {
+                print('Cart icon pressed!');
+              }
               log('Cart icon pressed!');
             },
           ),

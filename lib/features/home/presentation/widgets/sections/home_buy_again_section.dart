@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -20,6 +21,9 @@ class HomeBuyAgainSection extends StatelessWidget {
           child: SectionHeaderWidget(
             title: 'Buy Again',
             onSeeAllPressed: () {
+              if (kDebugMode) {
+                print('See all buy again products pressed!');
+              }
               log('See all buy again products pressed!');
             },
           ),

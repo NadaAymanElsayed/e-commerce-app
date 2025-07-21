@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/models/product.dart';
@@ -41,11 +42,14 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   // ADD PRODUCT
-  // دالة جديدة لإضافة منتج
   Future<void> addNewProduct(Product product) async {
-    emit(HomeLoading()); // ممكن تعمل State جديد زي HomeAddingProduct
+    emit(HomeLoading());
     try {
       await _productRepository.addProduct(product);
+      await fetchHomeData();
+      if (kDebugMode) {
+        print('Product added successfully and data reloaded!');
+      }
       // بعد الإضافة، ممكن تعمل reload للداتا عشان تظهر المنتجات الجديدة
       await fetchHomeData(); // ده هيعمل emit لـ HomeSuccess جديد بالمنتج المضاف
       log('Product added successfully and data reloaded!');

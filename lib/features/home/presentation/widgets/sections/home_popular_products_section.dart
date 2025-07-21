@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -44,6 +46,7 @@ class HomePopularProductsSection extends StatelessWidget {
                     if (kDebugMode) {
                       print('See all popular products pressed!');
                     }
+                    log('See all popular products pressed!');
                   },
                 ),
               ),

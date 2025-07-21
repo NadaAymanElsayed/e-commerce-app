@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -27,6 +29,7 @@ class BrandListWidget extends StatelessWidget {
                 if (kDebugMode) {
                   print('Brand ${brand.name} tapped!');
                 }
+                log('Brand ${brand.name} tapped!');
               },
               child: Column(
                 children: [

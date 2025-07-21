@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,6 +24,7 @@ class HomeBuyAgainSection extends StatelessWidget {
               if (kDebugMode) {
                 print('See all buy again products pressed!');
               }
+              log('See all buy again products pressed!');
             },
           ),
         ),

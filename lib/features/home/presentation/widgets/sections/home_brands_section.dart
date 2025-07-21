@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -21,6 +23,7 @@ class HomeBrandsSection extends StatelessWidget {
               if (kDebugMode) {
                 print('See all brands pressed!');
               }
+              log('See all brands pressed!');
             },
           ),
         ),

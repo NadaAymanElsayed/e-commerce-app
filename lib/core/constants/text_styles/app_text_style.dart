@@ -76,6 +76,32 @@ class AppTextStyles {
     color: AppColors.white,
   );
 
+
+
+  static TextStyle buttonTextMedium = TextStyle(
+    fontFamily: interFont,
+    fontSize: 18.sp,
+    fontWeight: FontWeight.w500, // Medium
+    color: AppColors.white,
+  );
+
+
+  static TextStyle textSmall = TextStyle(
+    fontFamily: interFont,
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400, // Medium
+    color: AppColors.grey,
+  );
+
+
+  static TextStyle textBtnStyle = TextStyle(
+
+    fontFamily: interFont,
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w500, // Medium
+    color: AppColors.primary,
+  );
+
   // --- AppBar Titles ---
   static TextStyle appBarTitle = TextStyle(
     fontFamily: plusJakartaSansFont,
@@ -101,4 +127,22 @@ class AppTextStyles {
   // ممكن تضيف Text Styles تانية حسب احتياجك زي:
   // static TextStyle errorText = TextStyle(...);
   // static TextStyle successText = TextStyle(...);
+
+  static const TextStyle regular12 = TextStyle(
+    color: Color(0xFF51526B),
+    fontSize: 12,
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w400,
+    height: 1.34,
+  );
+
+  static const TextStyle regular16 = TextStyle(
+    color: Color(0xFF999999),
+    fontSize: 16,
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w400,
+    height: 1.40,
+  );
+
+
 }

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,6 +50,9 @@ class HomeCubit extends Cubit<HomeState> {
       if (kDebugMode) {
         print('Product added successfully and data reloaded!');
       }
+      // بعد الإضافة، ممكن تعمل reload للداتا عشان تظهر المنتجات الجديدة
+      await fetchHomeData(); // ده هيعمل emit لـ HomeSuccess جديد بالمنتج المضاف
+      log('Product added successfully and data reloaded!');
     } catch (e) {
       emit(HomeError('Failed to add product: ${e.toString()}'));
     }

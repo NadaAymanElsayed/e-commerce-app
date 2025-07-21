@@ -15,11 +15,11 @@ import 'features/home/manager/home_cubit/home_cubit.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  runApp(const MyApp());
+  runApp(const MarketiApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MarketiApp extends StatelessWidget {
+  const MarketiApp({super.key});
 
   // This widget is the root of your application.
   @override

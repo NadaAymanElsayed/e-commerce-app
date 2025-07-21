@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -35,6 +37,7 @@ class CustomHomeAppBar extends StatelessWidget {
               if (kDebugMode) {
                 print('Cart icon pressed!');
               }
+              log('Cart icon pressed!');
             },
           ),
           Positioned(

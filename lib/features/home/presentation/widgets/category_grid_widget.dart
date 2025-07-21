@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -48,6 +50,7 @@ class CategoryGridWidget extends StatelessWidget {
             if (kDebugMode) {
               print('Category ${category.name} tapped!');
             }
+            log('Category ${category.name} tapped!');
           },
           child: Column(
             children: [

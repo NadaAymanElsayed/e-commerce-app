@@ -10,4 +10,6 @@ abstract class AuthRepo {
     required String userName,
     required String phone,
   });
+
+  Future addUserDate({required UserEntity user});
 }

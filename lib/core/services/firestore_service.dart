@@ -1,15 +1,19 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:markiti_store/core/services/database_service.dart';
 
-class FirestoreService implements DataBaseService {
-
+class FirestoreService implements DatabaseService {
   FirebaseFirestore firestore = FirebaseFirestore.instance;
 
-  Future<void> addUserData({
+  @override
+  Future<void> addData({
     required String path,
-    required Map<String, dynamic> user,
+    required Map<String, dynamic> data,
+    String? documentId,
   }) async {
-
-    await firestore.collection(path).add(user);
+    if (documentId != null) {
+      await firestore.collection(path).doc(documentId).set(data);
+    } else {
+      await firestore.collection(path).add(data);
+    }
   }
 }

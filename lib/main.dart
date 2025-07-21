@@ -1,9 +1,12 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:markiti_store/core/services/get_it_service.dart';
 import 'package:markiti_store/firebase_options.dart';
 import 'features/signup/presentation/view/signup_view.dart';
 
 void main() async {
+
+  setupGetIt();
 
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

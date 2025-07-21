@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class UserEntity {
   final String uId;
   final String fullName;
@@ -13,14 +15,14 @@ class UserEntity {
     required this.email,
   });
 
-
-  toMap() {
+  Map<String, dynamic> toMap() {
     return {
       'uId': uId,
       'fullName': fullName,
       'userName': userName,
       'phone': phone,
       'email': email,
+      'createdAt': FieldValue.serverTimestamp(),
     };
   }
 }

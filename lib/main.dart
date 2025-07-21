@@ -8,11 +8,11 @@ import 'features/signup/presentation/view/signup_view.dart';
 
 void main() async {
 
-  setupGetIt();
-  Bloc.observer = CustomBlocObserver();
-
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  setupGetIt();
+  Bloc.observer = CustomBlocObserver();
 
   runApp(const MarketiApp());
 }

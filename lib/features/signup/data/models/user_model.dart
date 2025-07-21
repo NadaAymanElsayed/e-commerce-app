@@ -1,5 +1,5 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:markiti_store/features/signup/domain/entities/user_entity.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class UserModel extends UserEntity {
   UserModel({
@@ -10,12 +10,18 @@ class UserModel extends UserEntity {
     required super.email,
   });
 
-  factory UserModel.fromFirebaseUser(User user) {
+  factory UserModel.fromFirebaseUser({
+    required User user,
+    required String fullName,
+    required String userName,
+    required String phone,
+  }) {
+
     return UserModel(
       uId: user.uid,
-      fullName: user.displayName ?? '',
-      userName: user.displayName ?? '',
-      phone: user.phoneNumber ?? '',
+      fullName: fullName,
+      userName: userName,
+      phone: phone,
       email: user.email ?? '',
     );
   }

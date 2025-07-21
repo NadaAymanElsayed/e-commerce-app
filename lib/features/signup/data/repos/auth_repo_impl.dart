@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dartz/dartz.dart';
 import 'package:markiti_store/core/errors/custom_exceptions.dart';
 import 'package:markiti_store/core/errors/failures.dart';
@@ -31,7 +33,13 @@ class AuthRepoImpl extends AuthRepo {
       return left(ServerFailure(e.message));
 
     } catch (e) {
+
+      log('Exception in AuthRepoImpl.createUserWithEmailAndPassword: ${e.toString()}');
+
       return left(ServerFailure('An error occurred, please try again later.'));
     }
   }
+
+
+  Future addUserDate({required UserEntity user}) async {}
 }

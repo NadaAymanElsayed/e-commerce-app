@@ -2,19 +2,16 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:markiti_store/core/errors/custom_exceptions.dart';
 
 class FirebaseAuthServices {
-
-
-  Future<User> createUserWithEmailAndPassword(
-    String email,
-    String password,
-  ) async {
-
+  
+  Future<User> createUserWithEmailAndPassword({
+    required String email,
+    required password,
+  }) async {
     try {
       final credential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(email: email, password: password);
 
       return credential.user!;
-
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
         throw CustomExceptions(message: 'The password provided is too weak.');

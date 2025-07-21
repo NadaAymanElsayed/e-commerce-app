@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:markiti_store/core/constants/text_styles/app_text_style.dart';
 import 'package:markiti_store/core/utils/app_validators.dart';
 import 'package:markiti_store/core/widgets/custom_button.dart';
-import 'package:markiti_store/core/widgets/custom_icon_button.dart';
 import 'package:markiti_store/core/widgets/custom_text_form_filed.dart';
+import 'package:markiti_store/features/signup/presentation/manager/cubits/signup_cubit/signup_cubit.dart';
+import 'package:markiti_store/features/signup/presentation/view/widgets/signup_ways.dart';
 
 class SignupViewBody extends StatefulWidget {
   const SignupViewBody({super.key});
@@ -14,9 +15,10 @@ class SignupViewBody extends StatefulWidget {
 }
 
 class _SignupViewBodyState extends State<SignupViewBody> {
-  final _formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  AutovalidateMode _autoValidateMode = AutovalidateMode.disabled;
 
-  final nameController = TextEditingController();
+  final fullNameController = TextEditingController();
   final usernameController = TextEditingController();
   final phoneController = TextEditingController();
   final emailController = TextEditingController();
@@ -28,7 +30,7 @@ class _SignupViewBodyState extends State<SignupViewBody> {
 
   @override
   void dispose() {
-    nameController.dispose();
+    fullNameController.dispose();
     usernameController.dispose();
     phoneController.dispose();
     emailController.dispose();
@@ -38,7 +40,20 @@ class _SignupViewBodyState extends State<SignupViewBody> {
   }
 
   void _onSubmit() {
-    if (_formKey.currentState?.validate() ?? false) {}
+    if (_formKey.currentState!.validate()) {
+      _formKey.currentState!.save();
+      context.read<SignupCubit>().createUserWithEmailAndPassword(
+        email: emailController.text,
+        password: passwordController.text,
+        fullName: fullNameController.text,
+        userName: usernameController.text,
+        phone: phoneController.text,
+      );
+    } else {
+      setState(() {
+        _autoValidateMode = AutovalidateMode.always;
+      });
+    }
   }
 
   @override
@@ -49,13 +64,17 @@ class _SignupViewBodyState extends State<SignupViewBody> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Form(
             key: _formKey,
+            autovalidateMode: _autoValidateMode,
             child: Column(
               children: [
                 Image.asset("assets/images/logo.png"),
                 const SizedBox(height: 20),
 
                 CustomTextFormFiled(
-                  controller: nameController,
+                  onSaved: (value) {
+                    fullNameController.text = value!;
+                  },
+                  controller: fullNameController,
                   validator: AppValidators.validateFullName,
                   labelText: "Your Name",
                   hintText: "Full Name",
@@ -64,6 +83,9 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                 const SizedBox(height: 16),
 
                 CustomTextFormFiled(
+                  onSaved: (value) {
+                    usernameController.text = value!;
+                  },
                   controller: usernameController,
                   validator: AppValidators.validateUsername,
                   labelText: "Username",
@@ -73,6 +95,9 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                 const SizedBox(height: 16),
 
                 CustomTextFormFiled(
+                  onSaved: (value) {
+                    phoneController.text = value!;
+                  },
                   controller: phoneController,
                   validator: AppValidators.validatePhoneNumber,
                   labelText: "Phone Number",
@@ -82,6 +107,9 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                 const SizedBox(height: 16),
 
                 CustomTextFormFiled(
+                  onSaved: (value) {
+                    emailController.text = value!;
+                  },
                   controller: emailController,
                   validator: AppValidators.validateEmail,
                   labelText: "Email",
@@ -91,6 +119,9 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                 const SizedBox(height: 16),
 
                 CustomTextFormFiled(
+                  onSaved: (value) {
+                    passwordController.text = value!;
+                  },
                   controller: passwordController,
                   validator: AppValidators.validatePassword,
                   labelText: "Password",
@@ -108,6 +139,9 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                 const SizedBox(height: 16),
 
                 CustomTextFormFiled(
+                  onSaved: (value) {
+                    confirmPasswordController.text = value!;
+                  },
                   controller: confirmPasswordController,
                   validator: (value) => AppValidators.validateConfirmPassword(
                     value,
@@ -138,30 +172,7 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                 Text('Or Continue With', style: AppTextStyles.regular12),
                 const SizedBox(height: 20),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CustomIconButton(
-                      onPressed: () {},
-                      icon: FontAwesomeIcons.google,
-                      color: Color(0xFF001640),
-                    ),
-                    const SizedBox(width: 16),
-
-                    CustomIconButton(
-                      onPressed: () {},
-                      icon: FontAwesomeIcons.apple,
-                      color: Color(0xFF001640),
-                    ),
-                    const SizedBox(width: 16),
-
-                    CustomIconButton(
-                      onPressed: () {},
-                      icon: FontAwesomeIcons.facebook,
-                      color: Color(0xFF001640),
-                    ),
-                  ],
-                ),
+                const SignupWays(),
               ],
             ),
           ),

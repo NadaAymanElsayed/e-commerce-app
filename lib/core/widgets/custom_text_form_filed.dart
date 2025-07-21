@@ -11,7 +11,7 @@ class CustomTextFormFiled extends StatelessWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.onPressed,
-    this.obscureText,
+    this.obscureText, this.onSaved,
   });
 
   final String labelText;
@@ -20,6 +20,7 @@ class CustomTextFormFiled extends StatelessWidget {
   final IconData? suffixIcon;
   final void Function()? onPressed;
   final bool? obscureText;
+  final void Function(String?)? onSaved;
 
   final TextEditingController controller;
   final String? Function(String?)? validator;
@@ -27,6 +28,7 @@ class CustomTextFormFiled extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onSaved: onSaved,
       controller: controller,
       validator: validator,
       obscureText: obscureText ?? false,

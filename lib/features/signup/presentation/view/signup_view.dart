@@ -13,14 +13,12 @@ class SignupView extends StatelessWidget {
     return BlocProvider(
       create: (context) => SignupCubit(getIt<AuthRepo>()),
       child: Scaffold(
-        body: SafeArea(
-          child: GestureDetector(
-            onTap: () {
-              FocusManager.instance.primaryFocus?.unfocus();
-            },
+        body: GestureDetector(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+          },
 
-            child: SignupViewBodyBlocConsumer(),
-          ),
+          child: SignupViewBodyBlocConsumer(),
         ),
       ),
     );

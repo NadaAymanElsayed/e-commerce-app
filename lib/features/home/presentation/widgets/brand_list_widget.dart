@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -23,7 +25,7 @@ class BrandListWidget extends StatelessWidget {
             padding: EdgeInsets.only(right: 15.w),
             child: GestureDetector(
               onTap: () {
-                print('Brand ${brand.name} tapped!');
+                log('Brand ${brand.name} tapped!');
               },
               child: Column(
                 children: [

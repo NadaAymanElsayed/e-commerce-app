@@ -1,7 +1,8 @@
-import 'package:bloc/bloc.dart';
-import 'package:markiti_store/features/signup/domain/entities/user_entity.dart';
-import 'package:markiti_store/features/signup/domain/repos/auth_repo.dart';
-import 'package:meta/meta.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../domain/entities/user_entity.dart';
+import '../../../../domain/repos/auth_repo.dart';
 
 part 'signup_state.dart';
 
@@ -17,7 +18,6 @@ class SignupCubit extends Cubit<SignupState> {
     required String userName,
     required String phone,
   }) async {
-
     emit(SignupLoading());
 
     final result = await authRepo.createUserWithEmailAndPassword(
@@ -32,6 +32,5 @@ class SignupCubit extends Cubit<SignupState> {
       (failure) => emit(SignupFailure(errMessage: failure.message)),
       (user) => emit(SignupSuccess(userEntity: user)),
     );
-
   }
 }

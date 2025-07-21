@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,7 +14,7 @@ class HomeBestForYouSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) =>
-      current is HomeSuccess ||
+          current is HomeSuccess ||
           current is HomeLoading ||
           current is HomeError,
       builder: (context, state) {
@@ -39,7 +41,7 @@ class HomeBestForYouSection extends StatelessWidget {
                 child: SectionHeaderWidget(
                   title: 'Popular Products',
                   onSeeAllPressed: () {
-                    print('See all popular products pressed!');
+                    log('See all popular products pressed!');
                   },
                 ),
               ),

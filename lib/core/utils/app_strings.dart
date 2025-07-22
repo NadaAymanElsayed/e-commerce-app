@@ -7,6 +7,7 @@ class StringManger {
   static const String orContinueWith = 'Or continue with';
   static const String dontHaveAccount = 'Don\'t have an account?';
   static const String register = 'Register';
+  static const String loginSuccess = 'Welcome back,';
 
 
 }

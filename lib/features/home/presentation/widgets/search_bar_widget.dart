@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -33,7 +36,10 @@ class SearchBarWidget extends StatelessWidget {
       ),
 
       onTap: () {
-        print('Search bar tapped!');
+        if (kDebugMode) {
+          print('Search bar tapped!');
+        }
+        log('Search bar tapped!');
       },
       readOnly: true,
     );

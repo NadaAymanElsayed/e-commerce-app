@@ -12,9 +12,21 @@ class HomeInitial extends HomeState {}
 class HomeLoading extends HomeState {}
 
 class HomeSuccess extends HomeState {
-  // هنا ممكن تضيف الـ data اللي هتجيلك من الـ API زي قوائم المنتجات، الأقسام، البانرات
   // For now, it's just a success state without specific data
-  const HomeSuccess();
+
+  final List<Product> popularProducts;
+  final List<Product> bestForYouProducts;
+  // final List<String> banners;
+  // final List<Category> categories;
+  // final List<Brand> brands;
+
+  const HomeSuccess({
+    required this.popularProducts,
+    required this.bestForYouProducts,
+    // this.banners = const [],
+    // this.categories = const [],
+    // this.brands = const [],
+  });
 
   @override
   List<Object> get props => [];

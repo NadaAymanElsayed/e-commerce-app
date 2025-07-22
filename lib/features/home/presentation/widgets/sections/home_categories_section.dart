@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,7 +20,10 @@ class HomeCategoriesSection extends StatelessWidget {
           child: SectionHeaderWidget(
             title: 'Categories',
             onSeeAllPressed: () {
-              print('See all categories pressed!');
+              if (kDebugMode) {
+                print('See all categories pressed!');
+              }
+              log('See all categories pressed!');
             },
           ),
         ),

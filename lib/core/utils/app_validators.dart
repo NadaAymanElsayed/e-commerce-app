@@ -1,79 +1,55 @@
-
-
 class AppValidators {
   AppValidators._();
 
-  static String? validateEmail(String? val) {
-    RegExp emailRegex = RegExp(
-        r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+");
-    if (val == null) {
-      return 'this field is required';
-    } else if (val.trim().isEmpty) {
-      return 'this field is required';
-    } else if (emailRegex.hasMatch(val) == false) {
-      return 'enter valid email';
-    } else {
-      return null;
-    }
+  static const String _requiredField = 'This field is required';
+  static const String _invalidEmail = 'Enter a valid email';
+  static const String _weakPassword = 'Strong password please';
+  static const String _passwordMismatch = 'Passwords do not match';
+  static const String _invalidUsername = 'Enter a valid username';
+  static const String _invalidPhone = 'Enter numbers only';
+  static const String _invalidPhoneLength = 'Phone number must be 11 digits';
+
+  static bool _isNullOrEmpty(String? val) => val?.trim().isEmpty ?? true;
+
+  static String? validateFullName(String? value) {
+    return _isNullOrEmpty(value) ? _requiredField : null;
   }
 
-  static String? validatePassword(String? val) {
-    RegExp passwordRegex = RegExp(r'^(?=.*[a-zA-Z])(?=.*[0-9])');
-    if (val == null) {
-      return 'this field is required';
-    } else if (val.isEmpty) {
-      return 'this field is required';
-    } else if (val.length < 8 || !passwordRegex.hasMatch(val)) {
-      return 'strong password please';
-    } else {
-      return null;
-    }
+  static String? validateUsername(String? value) {
+    if (_isNullOrEmpty(value)) return _requiredField;
+
+    final usernameRegex = RegExp(r'^[a-zA-Z0-9_.-]+$');
+    return usernameRegex.hasMatch(value!.trim()) ? null : _invalidUsername;
   }
 
-  static String? validateConfirmPassword(String? val, String? password) {
-    if (val == null || val.isEmpty) {
-      return 'this field is required';
-    } else if (val != password) {
-      return 'same password';
-    } else {
-      return null;
-    }
+  static String? validatePhoneNumber(String? value) {
+    if (_isNullOrEmpty(value)) return _requiredField;
+
+    final phone = value!.trim();
+    if (int.tryParse(phone) == null) return _invalidPhone;
+    if (phone.length != 11) return _invalidPhoneLength;
+
+    return null;
   }
 
-  static String? validateUsername(String? val) {
-    RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9,.-]+$');
-    if (val == null) {
-      return 'this field is required';
-    } else if (val.isEmpty) {
-      return 'this field is required';
-    } else if (!usernameRegex.hasMatch(val)) {
-      return 'enter valid username';
-    } else {
-      return null;
-    }
-  }
-  static String? validateFullName(String? val) {
-    if (val == null || val.isEmpty) {
-      return 'this field is required';
-    } else {
-      return null;
-    }
+  static String? validateEmail(String? value) {
+    if (_isNullOrEmpty(value)) return _requiredField;
+
+    final emailRegex = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
+    return emailRegex.hasMatch(value!.trim()) ? null : _invalidEmail;
   }
 
+  static String? validatePassword(String? value) {
+    if (_isNullOrEmpty(value)) return _requiredField;
 
-  static String? validatePhoneNumber(String? val) {
-    if (val == null) {
-      return 'this field is required';
-    } else if (int.tryParse(val.trim()) == null) {
-      return 'enter numbers only';
-    } else if (val.trim().length != 11) {
-      return 'enter value must equal 11 digit';
-    } else {
-      return null;
-    }
+    final password = value!.trim();
+    final passwordRegex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d).{8,}$');
+    return passwordRegex.hasMatch(password) ? null : _weakPassword;
   }
 
+  static String? validateConfirmPassword(String? value, String? password) {
+    if (_isNullOrEmpty(value)) return _requiredField;
 
-
-
+    return value!.trim() == password?.trim() ? null : _passwordMismatch;
+  }
 }

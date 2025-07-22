@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/colors/app_colors.dart';
 import '../../../../core/constants/text_styles/app_text_style.dart';
+import '../../domain/models/product.dart';
 import '../../manager/home_cubit/home_cubit.dart';
 import 'sections/home_app_bar_section.dart';
 import 'sections/home_banners_section.dart';
@@ -70,6 +71,28 @@ class HomeViewBody extends StatelessWidget {
               SliverToBoxAdapter(
                 child: const HomeBuyAgainSection(),
               ), // Buy Again section
+
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: ElevatedButton(
+                    onPressed: () {
+                      // هنا بننشئ منتج Dummy عشان نضيفه
+                      final newProduct = Product(
+                        id: DateTime.now().millisecondsSinceEpoch,
+                        title: 'Test New One Again',
+                        price: 99.45,
+                        imageUrl: 'https://via.placeholder.com/150',
+                        rating: 3.2,
+                        reviewsCount: 109,
+                      );
+                      // Add the new product to Firebase using the Cubit
+                      context.read<HomeCubit>().addNewProduct(newProduct);
+                    },
+                    child: const Text('Add Test Product to Firebase'),
+                  ),
+                ),
+              ),
               SliverToBoxAdapter(child: SizedBox(height: 20.h)), // مسافة أخيرة
             ],
           );

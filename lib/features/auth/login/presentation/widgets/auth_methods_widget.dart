@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:markiti_store/features/auth/login/data/login_service.dart';
 import 'package:markiti_store/features/auth/login/presentation/view_model/login_cubit.dart';
 
 import '../../../../../core/mangers/assets_manger.dart';

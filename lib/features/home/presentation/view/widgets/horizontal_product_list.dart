@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../domain/models/product.dart';
-import 'product_card.dart';
+import 'package:markiti_store/features/home/domain/models/product.dart';
+import 'package:markiti_store/features/home/presentation/view/widgets/product_card.dart';
 
 class HorizontalProductList extends StatelessWidget {
   final String title;

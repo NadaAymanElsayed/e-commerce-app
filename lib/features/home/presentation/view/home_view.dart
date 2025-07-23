@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:markiti_store/features/home/presentation/view/widgets/home_view_body.dart';
 
 import '../../../../core/constants/colors/app_colors.dart';
-import '../widgets/home_view_body.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});

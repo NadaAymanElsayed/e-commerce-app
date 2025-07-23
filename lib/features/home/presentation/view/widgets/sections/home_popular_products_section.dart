@@ -1,11 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../manager/home_cubit/home_cubit.dart';
+import 'package:markiti_store/features/home/manager/home_cubit/home_cubit.dart';
 import '../horizontal_product_list.dart';
 import '../section_header_widget.dart';
 

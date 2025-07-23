@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../core/constants/colors/app_colors.dart';
-import '../../../../core/constants/text_styles/app_text_style.dart';
-import '../../domain/models/product.dart';
-import '../../manager/home_cubit/home_cubit.dart';
+import 'package:markiti_store/core/constants/colors/app_colors.dart';
+import 'package:markiti_store/core/constants/text_styles/app_text_style.dart';
+import 'package:markiti_store/features/home/domain/models/product.dart';
+import 'package:markiti_store/features/home/manager/home_cubit/home_cubit.dart';
 import 'sections/home_app_bar_section.dart';
 import 'sections/home_banners_section.dart';
 import 'sections/home_best_for_you_section.dart';

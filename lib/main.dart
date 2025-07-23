@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:markiti_store/core/services/get_it_service.dart';
 import 'package:markiti_store/firebase_options.dart';
-
 import 'core/constants/colors/app_colors.dart';
 import 'core/constants/text_styles/app_text_style.dart';
 import 'core/utils/app_router.dart';

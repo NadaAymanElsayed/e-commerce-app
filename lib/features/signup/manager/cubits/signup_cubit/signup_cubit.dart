@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../domain/entities/user_entity.dart';
-import '../../../../domain/repos/auth_repo.dart';
+import 'package:markiti_store/features/signup/domain/entities/user_entity.dart';
+import 'package:markiti_store/features/signup/domain/repos/auth_repo.dart';
 
 part 'signup_state.dart';
 

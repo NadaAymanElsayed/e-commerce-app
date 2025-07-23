@@ -4,7 +4,7 @@ import 'package:markiti_store/core/constants/text_styles/app_text_style.dart';
 import 'package:markiti_store/core/utils/app_validators.dart';
 import 'package:markiti_store/core/widgets/custom_button.dart';
 import 'package:markiti_store/core/widgets/custom_text_form_filed.dart';
-import 'package:markiti_store/features/signup/presentation/manager/cubits/signup_cubit/signup_cubit.dart';
+import 'package:markiti_store/features/signup/manager/cubits/signup_cubit/signup_cubit.dart';
 import 'package:markiti_store/features/signup/presentation/view/widgets/signup_ways.dart';
 
 class SignupViewBody extends StatefulWidget {

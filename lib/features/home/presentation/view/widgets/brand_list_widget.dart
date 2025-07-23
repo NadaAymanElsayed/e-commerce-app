@@ -1,12 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:markiti_store/core/constants/colors/app_colors.dart';
+import 'package:markiti_store/core/constants/text_styles/app_text_style.dart';
+import 'package:markiti_store/features/home/data/dummy_data.dart';
 
-import '../../../../core/constants/colors/app_colors.dart';
-import '../../../../core/constants/text_styles/app_text_style.dart';
-import '../../data/dummy_data.dart';
 
 class BrandListWidget extends StatelessWidget {
   const BrandListWidget({super.key});

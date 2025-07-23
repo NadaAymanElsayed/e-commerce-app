@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../core/constants/colors/app_colors.dart';
-import '../../../../core/constants/text_styles/app_text_style.dart';
-import '../../../home/presentation/view/home_view.dart';
-import '../../manager/bottom_nav_bar_cubit/bottom_nav_bar_cubit.dart';
-import '../../manager/bottom_nav_bar_cubit/bottom_nav_bar_state.dart';
-import '../widgets/bottom_nav_item_model.dart';
+import 'package:markiti_store/core/constants/colors/app_colors.dart';
+import 'package:markiti_store/core/constants/text_styles/app_text_style.dart';
+import 'package:markiti_store/features/home/presentation/view/home_view.dart';
+import 'package:markiti_store/features/home_layout/manager/bottom_nav_bar_cubit/bottom_nav_bar_cubit.dart';
+import 'package:markiti_store/features/home_layout/manager/bottom_nav_bar_cubit/bottom_nav_bar_state.dart';
+import 'package:markiti_store/features/home_layout/presentation/view/widgets/bottom_nav_item_model.dart';
 
 class HomeLayoutView extends StatelessWidget {
   const HomeLayoutView({super.key});

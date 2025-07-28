@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:test_maps/core/errors/failures.dart';
+import 'package:markiti_store/core/errors/failures.dart';
 
 abstract class LocationRepo {
   /// Gets current device location coordinates

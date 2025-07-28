@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:test_maps/core/errors/failures.dart';
-import 'package:test_maps/feature/domain/repo/location_repo.dart';
+import 'package:markiti_store/core/errors/failures.dart';
+import 'package:markiti_store/features/checkout/domain/repo/location_repo.dart';
 
 class GetAddressFromCoordinates {
 

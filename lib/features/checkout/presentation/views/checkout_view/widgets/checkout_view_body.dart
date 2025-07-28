@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:test_maps/feature/presentation/views/checkout/widgets/address_card.dart';
-import 'package:test_maps/feature/presentation/views/checkout/widgets/delivery_time.dart';
-import 'package:test_maps/feature/presentation/views/checkout/widgets/payment_method.dart';
-import 'package:test_maps/feature/presentation/views/checkout/widgets/payment_summary.dart';
+import 'package:markiti_store/features/checkout/presentation/views/checkout_view/widgets/address_card.dart';
+import 'package:markiti_store/features/checkout/presentation/views/checkout_view/widgets/delivery_time.dart';
+import 'package:markiti_store/features/checkout/presentation/views/checkout_view/widgets/payment_method.dart';
+import 'package:markiti_store/features/checkout/presentation/views/checkout_view/widgets/payment_summary.dart';
 
 class CheckoutViewBody extends StatelessWidget {
   const CheckoutViewBody({

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:test_maps/feature/presentation/manager/cubits/address_cubit/address_cubit.dart';
-import 'package:test_maps/feature/presentation/manager/cubits/address_cubit/address_state.dart';
-import 'package:test_maps/feature/presentation/views/select_location/widgets/location_map.dart';
-import 'package:test_maps/feature/presentation/views/checkout/widgets/address_info_row.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/address_cubit/address_cubit.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/address_cubit/address_state.dart';
+import 'package:markiti_store/features/checkout/presentation/views/checkout_view/widgets/address_info_row.dart';
+import 'package:markiti_store/features/checkout/presentation/views/select_location/widgets/location_map.dart';
 
 class AddressCard extends StatefulWidget {
   const AddressCard({super.key, required this.latLng, required this.address});

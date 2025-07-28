@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:test_maps/feature/presentation/views/checkout/widgets/checkout_view_body.dart';
-import '../../../../../manager/cubits/address_cubit/address_cubit.dart';
-import '../../../../../manager/cubits/address_cubit/address_state.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/address_cubit/address_cubit.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/address_cubit/address_state.dart';
+import 'package:markiti_store/features/checkout/presentation/views/checkout_view/widgets/checkout_view_body.dart';
 
 class CheckoutView extends StatelessWidget {
   const CheckoutView({super.key});

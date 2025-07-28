@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:test_maps/feature/presentation/views/checkout/widgets/voucher_code_section.dart';
+import 'package:markiti_store/features/checkout/presentation/views/checkout_view/widgets/voucher_code_section.dart';
 
 class PaymentMethod extends StatelessWidget {
   const PaymentMethod({super.key});

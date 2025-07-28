@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:markiti_store/core/helper_functions/build_snack_bar.dart';
+import 'package:markiti_store/core/utils/app_styles.dart';
 
 class PaymentSummary extends StatelessWidget {
   const PaymentSummary({super.key});
@@ -14,15 +16,7 @@ class PaymentSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Payment',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF001640),
-              fontFamily: 'Poppins',
-            ),
-          ),
+          const Text('Payment', style: AppStyles.semiBold16),
           const SizedBox(height: 12),
 
           Container(
@@ -37,28 +31,12 @@ class PaymentSummary extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: const [
-
-                    Text(
-                      'Suptotal (3 items)',
-                      style: TextStyle(
-                        color: Color(0xFF51526B) /* navy */,
-                        fontSize: 14,
-                        fontFamily: 'Poppins',
-                        fontWeight: FontWeight.w500,
-                        height: 1.36,
-                      ),
-                    ),
+                    Text('Suptotal (3 items)', style: AppStyles.medium14),
 
                     Text(
                       'EGP 1,120,00',
                       textAlign: TextAlign.right,
-                      style: TextStyle(
-                        color: Color(0xFF51526B) /* navy */,
-                        fontSize: 14,
-                        fontFamily: 'Poppins',
-                        fontWeight: FontWeight.w500,
-                        height: 1.36,
-                      ),
+                      style: AppStyles.medium14,
                     ),
                   ],
                 ),
@@ -67,28 +45,12 @@ class PaymentSummary extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: const [
-
-                    Text(
-                      'Delivery Fees',
-                      style: TextStyle(
-                        color: Color(0xFF67687E) /* gray_scale */,
-                        fontSize: 14,
-                        fontFamily: 'Poppins',
-                        fontWeight: FontWeight.w500,
-                        height: 1.36,
-                      ),
-                    ),
+                    Text('Delivery Fees', style: AppStyles.medium14),
 
                     Text(
                       'EGP 10,00',
                       textAlign: TextAlign.right,
-                      style: TextStyle(
-                        color: Color(0xFF67687E) /* gray_scale */,
-                        fontSize: 14,
-                        fontFamily: 'Poppins',
-                        fontWeight: FontWeight.w500,
-                        height: 1.36,
-                      ),
+                      style: AppStyles.medium14,
                     ),
                   ],
                 ),
@@ -100,43 +62,29 @@ class PaymentSummary extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: const [
-
-                    Text(
-                      'Total',
-                      style: TextStyle(
-                        color: Color(0xFF001640),
-                        fontSize: 14,
-                        fontFamily: 'Poppins',
-                        fontWeight: FontWeight.w500,
-                        height: 1.36,
-                      ),
-                    ),
+                    Text('Total', style: AppStyles.medium14),
 
                     Text(
                       'EGP 1,130,00',
                       textAlign: TextAlign.right,
-                      style: TextStyle(
-                        color: Color(0xFF001640),
-                        fontSize: 14,
-                        fontFamily: 'Poppins',
-                        fontWeight: FontWeight.w500,
-                        height: 1.36,
-                      ),
+                      style: AppStyles.medium14,
                     ),
-
                   ],
                 ),
-
               ],
             ),
-
           ),
           const SizedBox(height: 16),
 
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                buildSnackBar(
+                  context,
+                  'Your order has been placed successfully',
+                );
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF4F80FF),
                 shape: RoundedRectangleBorder(
@@ -147,20 +95,12 @@ class PaymentSummary extends StatelessWidget {
               child: const Text(
                 'Place Order',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w500,
-                  height: 1.36,
-                ),
+                style: AppStyles.medium18,
               ),
             ),
           ),
-
         ],
       ),
     );
   }
 }
-

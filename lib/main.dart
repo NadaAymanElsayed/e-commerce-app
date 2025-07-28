@@ -12,11 +12,11 @@ import 'features/checkout/presentation/manager/cubits/location_cubit/location_cu
 import 'features/checkout/presentation/views/checkout_view/checkout_view.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const MarketiApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MarketiApp extends StatelessWidget {
+  const MarketiApp({super.key});
 
   @override
   Widget build(BuildContext context) {

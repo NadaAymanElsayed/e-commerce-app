@@ -1,4 +1,4 @@
-import 'package:test_maps/feature/domain/%20entities/place_details_entity.dart';
+import 'package:markiti_store/features/checkout/domain/%20entities/place_details_entity.dart';
 
 class PlaceDetailsModel extends PlaceDetailsEntity {
   const PlaceDetailsModel({

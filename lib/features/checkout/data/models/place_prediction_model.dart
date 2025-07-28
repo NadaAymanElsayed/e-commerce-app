@@ -1,4 +1,4 @@
-import 'package:test_maps/feature/domain/%20entities/place_prediction_entity.dart';
+import 'package:markiti_store/features/checkout/domain/%20entities/place_prediction_entity.dart';
 
 class PlacePredictionModel extends PlacePredictionEntity {
   const PlacePredictionModel({

@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:test_maps/core/constants/places_api_config.dart';
+import 'package:markiti_store/core/constants/api/places_api_config.dart';
 
 class PlacesRemoteDataSource {
   final String apiKey;

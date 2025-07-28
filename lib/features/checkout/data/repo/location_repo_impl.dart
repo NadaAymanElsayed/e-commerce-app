@@ -2,10 +2,10 @@ import 'package:dartz/dartz.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:test_maps/core/errors/failures.dart';
-import 'package:test_maps/feature/data/data_sources/location_remote_datasource.dart';
-import 'package:test_maps/feature/data/data_sources/places_remote_datasource.dart';
-import 'package:test_maps/feature/domain/repo/location_repo.dart';
+import 'package:markiti_store/core/errors/failures.dart';
+import 'package:markiti_store/features/checkout/data/data_sources/location_remote_datasource.dart';
+import 'package:markiti_store/features/checkout/data/data_sources/places_remote_datasource.dart';
+import 'package:markiti_store/features/checkout/domain/repo/location_repo.dart';
 
 
 class LocationRepoImpl implements LocationRepo {

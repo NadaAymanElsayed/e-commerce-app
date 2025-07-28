@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:test_maps/feature/domain/use_cases/get_current_location.dart';
-import 'package:test_maps/feature/presentation/views/select_location/select_location_view.dart';
+import 'package:markiti_store/features/checkout/domain/use_cases/get_current_location.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/location_cubit/location_cubit.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/location_cubit/location_state.dart';
+import 'package:markiti_store/features/checkout/presentation/views/select_location/select_location_view.dart';
 import 'address_state.dart';
-import '../location_cubit/location_cubit.dart';
-import '../location_cubit/location_state.dart';
 
 class AddressCubit extends Cubit<AddressState> {
   AddressCubit({required this.getCurrentLocationUseCase}) : super(AddressInitial());

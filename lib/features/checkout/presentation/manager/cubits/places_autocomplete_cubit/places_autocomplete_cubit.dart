@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:test_maps/feature/domain/use_cases/search_places.dart';
+import 'package:markiti_store/features/checkout/domain/use_cases/search_places.dart';
 import 'places_autocomplete_state.dart';
 
 class PlacesAutocompleteCubit extends Cubit<PlacesAutocompleteState> {

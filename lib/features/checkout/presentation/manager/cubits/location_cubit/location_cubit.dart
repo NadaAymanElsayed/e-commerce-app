@@ -1,9 +1,9 @@
 import 'package:bloc/bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:test_maps/feature/domain/use_cases/get_address_from_coordinates.dart';
-import 'package:test_maps/feature/domain/use_cases/get_place_details.dart';
+import 'package:markiti_store/features/checkout/domain/use_cases/get_address_from_coordinates.dart';
+import 'package:markiti_store/features/checkout/domain/use_cases/get_place_details.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/location_cubit/location_state.dart';
 import 'package:uuid/uuid.dart';
-import 'location_state.dart';
 
 class LocationCubit extends Cubit<LocationState> {
   LocationCubit({

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:markiti_store/core/utils/app_styles.dart';
 
 class DeliveryTime extends StatelessWidget {
   const DeliveryTime({super.key});
@@ -8,16 +9,7 @@ class DeliveryTime extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
-        Text(
-          'Delivery time',
-          style: TextStyle(
-            color: const Color(0xFF001640),
-            fontSize: 16,
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        Text('Delivery time', style: AppStyles.semiBold16),
         const SizedBox(height: 16),
 
         Container(
@@ -34,23 +26,12 @@ class DeliveryTime extends StatelessWidget {
             children: [
               Icon(Icons.access_time, color: const Color(0xFF001640)),
               const SizedBox(width: 8),
-              Text(
-                'Within 2 days',
-                style: TextStyle(
-                  color: const Color(0xFF001640),
-                  fontSize: 14,
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w500,
-                  height: 1.36,
-                ),
-              ),
+
+              Text('Within 2 days', style: AppStyles.medium14),
             ],
           ),
         ),
-
       ],
     );
   }
 }
-
-

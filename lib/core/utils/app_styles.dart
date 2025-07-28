@@ -40,4 +40,12 @@ class AppStyles {
     fontWeight: FontWeight.w500,
     height: 1.36,
   );
+
+  static const TextStyle bold20 = TextStyle(
+    color: Colors.black,
+    fontSize: 20,
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w700,
+    height: 1.36,
+  );
 }

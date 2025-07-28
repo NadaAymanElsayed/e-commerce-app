@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:markiti_store/core/utils/app_styles.dart';
 import 'package:markiti_store/features/checkout/presentation/views/checkout_view/widgets/voucher_code_section.dart';
 
 class PaymentMethod extends StatelessWidget {
@@ -9,16 +10,7 @@ class PaymentMethod extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
-        Text(
-          'Payment',
-          style: TextStyle(
-            color: const Color(0xFF001640),
-            fontSize: 16,
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        Text('Payment', style: AppStyles.semiBold16),
         const SizedBox(height: 16),
 
         Container(
@@ -38,27 +30,14 @@ class PaymentMethod extends StatelessWidget {
             children: [
               Icon(Icons.money, color: const Color(0xFF001640)),
               const SizedBox(width: 16),
-              Text(
-                'Cash on delivery',
-                style: TextStyle(
-                  color: const Color(0xFF001640),
-                  fontSize: 14,
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w500,
-                  height: 1.36,
-                ),
-              ),
+
+              Text('Cash on delivery', style: AppStyles.medium14),
               const Spacer(),
+
               Text(
                 'Change',
                 textAlign: TextAlign.right,
-                style: TextStyle(
-                  color: const Color(0xFF3F80FF),
-                  fontSize: 14,
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w500,
-                  height: 1.36,
-                ),
+                style: AppStyles.medium14,
               ),
             ],
           ),

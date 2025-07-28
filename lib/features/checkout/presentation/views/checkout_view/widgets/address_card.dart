@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:markiti_store/core/utils/app_styles.dart';
 import 'package:markiti_store/features/checkout/presentation/manager/cubits/address_cubit/address_cubit.dart';
 import 'package:markiti_store/features/checkout/presentation/manager/cubits/address_cubit/address_state.dart';
 import 'package:markiti_store/features/checkout/presentation/views/checkout_view/widgets/address_info_row.dart';
@@ -59,7 +60,7 @@ class _AddressCardState extends State<AddressCard> {
 
           const Text(
             "Address",
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: AppStyles.bold20,
           ),
           const SizedBox(height: 12),
 

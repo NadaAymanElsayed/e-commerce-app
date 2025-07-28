@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:markiti_store/core/constants/text_styles/app_text_style.dart';
+import 'package:markiti_store/core/utils/app_styles.dart';
 import 'package:markiti_store/core/utils/app_validators.dart';
 import 'package:markiti_store/core/widgets/custom_button.dart';
 import 'package:markiti_store/core/widgets/custom_text_form_filed.dart';
@@ -169,7 +169,7 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                 ),
                 const SizedBox(height: 16),
 
-                Text('Or Continue With', style: AppTextStyles.regular12),
+                Text('Or Continue With', style: AppStyles.regular12),
                 const SizedBox(height: 20),
 
                 const SignupWays(),

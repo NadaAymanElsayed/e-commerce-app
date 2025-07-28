@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:test_maps/feature/presentation/manager/cubits/places_autocomplete_cubit/places_autocomplete_cubit.dart';
-import 'package:test_maps/feature/presentation/manager/cubits/places_autocomplete_cubit/places_autocomplete_state.dart';
-import 'package:test_maps/feature/presentation/views/select_location/widgets/custom_text_field.dart';
-import 'package:test_maps/feature/presentation/views/select_location/widgets/predictions_list.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/places_autocomplete_cubit/places_autocomplete_cubit.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/places_autocomplete_cubit/places_autocomplete_state.dart';
+import 'package:markiti_store/features/checkout/presentation/views/select_location/widgets/predictions_list.dart';
+
+import 'custom_text_field.dart';
 
 class PlacesAutocomplete extends StatefulWidget {
   const PlacesAutocomplete({

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:test_maps/feature/domain/use_cases/search_places.dart';
-import 'package:test_maps/feature/presentation/manager/cubits/location_cubit/location_cubit.dart';
-import 'package:test_maps/feature/presentation/manager/cubits/places_autocomplete_cubit/places_autocomplete_cubit.dart';
-import 'location_map.dart';
-import 'places_autocomplete.dart';
+import 'package:markiti_store/features/checkout/domain/use_cases/search_places.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/location_cubit/location_cubit.dart';
+import 'package:markiti_store/features/checkout/presentation/manager/cubits/places_autocomplete_cubit/places_autocomplete_cubit.dart';
+import 'package:markiti_store/features/checkout/presentation/views/select_location/widgets/location_map.dart';
+import 'package:markiti_store/features/checkout/presentation/views/select_location/widgets/places_autocomplete.dart';
 
 class SelectLocationViewBody extends StatelessWidget {
   const SelectLocationViewBody({

@@ -37,7 +37,7 @@ class PaymentMethod extends StatelessWidget {
               Text(
                 'Change',
                 textAlign: TextAlign.right,
-                style: AppStyles.medium14,
+                style: AppStyles.medium14.copyWith(color: Colors.blue),
               ),
             ],
           ),

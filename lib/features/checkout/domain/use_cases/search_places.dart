@@ -20,12 +20,23 @@ class SearchPlaces {
       return result.fold(
         (failure) => Left(failure),
         (places) => places.isEmpty
-            ? Left(Failure('No places found for "$input"'))
+            ? Left(NoPlacesFoundFailure('No places found for "$input"'))
             : Right(places),
       );
-    } on Exception catch (e, st) {
+
+    } catch (e, st) {
+      if (e is Exception) {
+        return Left(
+          PlacesFailure(
+            'Failed to search places',
+            exception: e,
+            stackTrace: st,
+          ),
+        );
+      }
+
       return Left(
-        Failure('Failed to search places', exception: e, stackTrace: st),
+        PlacesFailure('Unexpected error searching places: $e', stackTrace: st),
       );
     }
   }

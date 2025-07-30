@@ -3,18 +3,19 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:markiti_store/core/errors/failures.dart';
+import 'package:markiti_store/core/utils/geocoding_utils.dart';
 import 'package:markiti_store/features/checkout/data/data_sources/location_remote_datasource.dart';
 import 'package:markiti_store/features/checkout/data/data_sources/places_remote_datasource.dart';
 import 'package:markiti_store/features/checkout/domain/repo/location_repo.dart';
 
 class LocationRepoImpl implements LocationRepo {
-  final LocationRemoteDataSource locationDataSource;
-  final PlacesRemoteDataSource placesDataSource;
-
   LocationRepoImpl({
     required this.locationDataSource,
     required this.placesDataSource,
   });
+
+  final LocationRemoteDataSource locationDataSource;
+  final PlacesRemoteDataSource placesDataSource;
 
   @override
   Future<Either<Failure, LatLng>> getCurrentLocation() async {
@@ -44,34 +45,32 @@ class LocationRepoImpl implements LocationRepo {
 
   @override
   Future<Either<Failure, String>> getAddressFromLatLng(LatLng latLng) async {
+
     try {
       final placeMarks = await locationDataSource.getPlaceMarks(
         latLng.latitude,
         latLng.longitude,
       );
+
       if (placeMarks.isEmpty) {
         return Left(NoAddressFoundFailure('No address found for these coordinates'));
       }
-      final place = placeMarks.first;
-      final address = [
-        place.street,
-        place.subLocality,
-        place.locality,
-        place.administrativeArea,
-        place.country
-      ].where((part) => part != null && part.isNotEmpty).join(', ');
+
+      final address = GeocodingUtils.formatAddress(placeMarks.first);
 
       return Right(address);
+
+    } on NoResultFoundException catch (e, st) {
+      return Left(NoAddressFoundFailure(
+        'No address found for these coordinates',
+        exception: e,
+        stackTrace: st,
+      ));
+
     } catch (e, st) {
-      if (e is Exception) {
-        return Left(GeocodingFailure(
-          'Failed to get address from coordinates',
-          exception: e,
-          stackTrace: st,
-        ));
-      }
       return Left(GeocodingFailure(
-        'Unexpected error getting address: $e',
+        'Failed to get address from coordinates',
+        exception: e is Exception ? e : Exception('Unknown error: $e'),
         stackTrace: st,
       ));
     }

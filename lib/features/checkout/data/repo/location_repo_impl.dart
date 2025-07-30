@@ -4,6 +4,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:markiti_store/core/errors/failures.dart';
 import 'package:markiti_store/core/utils/geocoding_utils.dart';
+import 'package:markiti_store/core/utils/location_utils.dart';
 import 'package:markiti_store/features/checkout/data/data_sources/location_remote_datasource.dart';
 import 'package:markiti_store/features/checkout/data/data_sources/places_remote_datasource.dart';
 import 'package:markiti_store/features/checkout/domain/repo/location_repo.dart';
@@ -84,16 +85,11 @@ class LocationRepoImpl implements LocationRepo {
         return Left(NoAddressFoundFailure('No place marks found for these coordinates'));
       }
       return Right(placeMarks);
+
     } catch (e, st) {
-      if (e is Exception) {
-        return Left(GeocodingFailure(
-          'Failed to get place marks',
-          exception: e,
-          stackTrace: st,
-        ));
-      }
       return Left(GeocodingFailure(
-        'Unexpected error getting place marks: $e',
+        'Failed to get place marks',
+        exception: e is Exception ? e : Exception('Unknown error: $e'),
         stackTrace: st,
       ));
     }
@@ -104,16 +100,11 @@ class LocationRepoImpl implements LocationRepo {
     try {
       final details = await placesDataSource.getPlaceDetails(placeId);
       return Right(details);
+
     } catch (e, st) {
-      if (e is Exception) {
-        return Left(PlacesFailure(
-          'Failed to get place details',
-          exception: e,
-          stackTrace: st,
-        ));
-      }
       return Left(PlacesFailure(
-        'Unexpected error getting place details: $e',
+        'Failed to get place details',
+        exception: e is Exception ? e : Exception('Unknown error: $e'),
         stackTrace: st,
       ));
     }
@@ -128,16 +119,11 @@ class LocationRepoImpl implements LocationRepo {
         return Left(NoPlacesFoundFailure('No places found for this search'));
       }
       return Right(results);
+
     } catch (e, st) {
-      if (e is Exception) {
-        return Left(PlacesFailure(
-          'Failed to search places',
-          exception: e,
-          stackTrace: st,
-        ));
-      }
       return Left(PlacesFailure(
-        'Unexpected error searching places: $e',
+        'Failed to search places',
+        exception: e is Exception ? e : Exception('Unknown error: $e'),
         stackTrace: st,
       ));
     }
@@ -160,12 +146,14 @@ class LocationRepoImpl implements LocationRepo {
   @override
   Future<Either<Failure, LocationPermission>> checkLocationPermission() async {
     try {
-      final permission = await locationDataSource.checkPermission();
-      return Right(permission);
-    } on Exception catch (e, st) {
+      final hasPermission = await LocationUtils.checkLocationPermission();
+      return hasPermission
+          ? Right(LocationPermission.whileInUse)
+          : Left(PermissionDeniedFailure('Location permission denied'));
+    } catch (e, st) {
       return Left(PermissionFailure(
         'Failed to check location permission',
-        exception: e,
+        exception: e is Exception ? e : Exception('Unknown error: $e'),
         stackTrace: st,
       ));
     }
@@ -173,13 +161,17 @@ class LocationRepoImpl implements LocationRepo {
 
   @override
   Future<Either<Failure, LocationPermission>> requestLocationPermission() async {
+
     try {
-      final permission = await locationDataSource.requestPermission();
-      return Right(permission);
-    } on Exception catch (e, st) {
+      final hasPermission = await LocationUtils.checkLocationPermission();
+      return hasPermission
+          ? Right(LocationPermission.whileInUse)
+          : Left(PermissionDeniedFailure('Location permission request denied'));
+
+    } catch (e, st) {
       return Left(PermissionFailure(
         'Failed to request location permission',
-        exception: e,
+        exception: e is Exception ? e : Exception('Unknown error: $e'),
         stackTrace: st,
       ));
     }

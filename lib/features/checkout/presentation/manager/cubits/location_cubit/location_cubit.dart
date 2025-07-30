@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:markiti_store/core/utils/map_utils.dart';
 import 'package:markiti_store/features/checkout/domain/use_cases/get_address_from_coordinates.dart';
 import 'package:markiti_store/features/checkout/domain/use_cases/get_place_details.dart';
 import 'package:markiti_store/features/checkout/presentation/manager/cubits/location_cubit/location_state.dart';
@@ -17,7 +18,6 @@ class LocationCubit extends Cubit<LocationState> {
 
   LatLng _fallbackPosition = const LatLng(0, 0);
   GoogleMapController? _mapController;
-
 
   void initializeLocation(LatLng latLng) {
     setFallbackPosition(latLng);
@@ -66,25 +66,24 @@ class LocationCubit extends Cubit<LocationState> {
     result.fold(
           (failure) => emit(LocationFailure(failure.message)),
           (details) {
-        final geometry = details['result']['geometry']['location'];
-        final address = details['result']['formatted_address'];
-        final latLng = LatLng(geometry['lat'], geometry['lng']);
+        final latLng = MapUtils.extractLatLngFromPlaceDetails(details);
+        final address = MapUtils.extractAddressFromPlaceDetails(details);
         emit(LocationSuccess(latLng, address, sessionToken));
       },
     );
   }
 
   Future<void> updateLocationFromMapTap(LatLng tappedPoint) async {
+
     emit(LocationLoading());
+
+    final sessionToken = _uuid.v4();
 
     final addressResult = await getAddressFromCoordinatesUseCase(tappedPoint);
 
     addressResult.fold(
           (failure) => emit(LocationFailure(failure.message)),
-          (address) {
-        final sessionToken = _uuid.v4();
-        emit(LocationSuccess(tappedPoint, address, sessionToken));
-      },
+          (address) => emit(LocationSuccess(tappedPoint, address, sessionToken)),
     );
   }
 }

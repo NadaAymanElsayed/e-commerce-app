@@ -16,6 +16,7 @@ class HomeSuccess extends HomeState {
 
   final List<Product> popularProducts;
   final List<Product> bestForYouProducts;
+  final List<Product> buyAgainProducts;
   // final List<String> banners;
   // final List<Category> categories;
   // final List<Brand> brands;
@@ -23,6 +24,7 @@ class HomeSuccess extends HomeState {
   const HomeSuccess({
     required this.popularProducts,
     required this.bestForYouProducts,
+    required this.buyAgainProducts,
     // this.banners = const [],
     // this.categories = const [],
     // this.brands = const [],

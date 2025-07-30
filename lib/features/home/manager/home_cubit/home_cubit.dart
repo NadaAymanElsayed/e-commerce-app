@@ -1,28 +1,30 @@
 import 'dart:developer';
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import '../../../PopularProductPage/repositories/productRepository.dart';
 import '../../domain/models/product.dart';
-import '../../domain/repositories/product_repository.dart';
-
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  final ProductRepository _productRepository;
-  HomeCubit(this._productRepository) : super(HomeInitial());
+  final PopularProductRepository popularRepository;
+  final BuyAgainProductRepository buyAgainRepository;
+  final BestForYouProductRepository bestForYouRepository;
+
+  HomeCubit({
+    required this.popularRepository,
+    required this.buyAgainRepository,
+    required this.bestForYouRepository,
+  }) : super(HomeInitial());
 
   // GET DATA
   Future<void> fetchHomeData() async {
     emit(HomeLoading());
 
     try {
-      // final categories = await _homeRepository.getCategories();
-      // final banners = await _homeRepository.getBanners();
-      final popularProducts = await _productRepository.getPopularProducts();
-      final bestForYouProducts = await _productRepository
-          .getBestForYouProducts();
+      final popularProducts = await popularRepository.getPopularProducts();
+      final buyAgainProducts = await buyAgainRepository.getBuyAgainProducts();
+      final bestForYouProducts = await bestForYouRepository.getBestForYouProducts();
 
       // To take there time to get data
       await Future.delayed(const Duration(seconds: 1));
@@ -30,6 +32,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         HomeSuccess(
           popularProducts: popularProducts,
+          buyAgainProducts: buyAgainProducts,
           bestForYouProducts: bestForYouProducts,
           // banners: banners,
           // categories: categories,
@@ -42,16 +45,25 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   // ADD PRODUCT
-  Future<void> addNewProduct(Product product) async {
+  Future<void> addNewProduct(Product product, String productType) async {
+    // productType ممكن تكون 'popular', 'buyAgain', أو 'bestForYou' عشان تحددي الريبو اللي هيضاف فيه المنتج
     emit(HomeLoading());
     try {
-      await _productRepository.addProduct(product);
+      if (productType == 'popular') {
+        await popularRepository.addProduct(product);
+      } else if (productType == 'buyAgain') {
+        await buyAgainRepository.addProduct(product);
+      } else if (productType == 'bestForYou') {
+        await bestForYouRepository.addProduct(product);
+      } else {
+        throw Exception('Unknown product type');
+      }
+
       await fetchHomeData();
+
       if (kDebugMode) {
         print('Product added successfully and data reloaded!');
       }
-      // بعد الإضافة، ممكن تعمل reload للداتا عشان تظهر المنتجات الجديدة
-      await fetchHomeData(); // ده هيعمل emit لـ HomeSuccess جديد بالمنتج المضاف
       log('Product added successfully and data reloaded!');
     } catch (e) {
       emit(HomeError('Failed to add product: ${e.toString()}'));

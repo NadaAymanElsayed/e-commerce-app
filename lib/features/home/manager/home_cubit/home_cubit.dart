@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../PopularProductPage/repositories/productRepository.dart';
+import '../../../product_sections/domain/repositories/product_repository.dart';
 import '../../domain/models/product.dart';
 part 'home_state.dart';
 

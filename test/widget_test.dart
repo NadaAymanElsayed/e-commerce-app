@@ -7,18 +7,17 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:markiti_store/features/PopularProductPage/domain/usecases/GetBestForYouProductsUseCase.dart';
-import 'package:markiti_store/features/PopularProductPage/domain/usecases/GetBuyAgainProductsUseCase.dart';
-import 'package:markiti_store/features/PopularProductPage/domain/usecases/getPopulaRProductsUsecase.dart';
-import 'package:markiti_store/features/PopularProductPage/repositories/productRepository.dart';
 import 'package:markiti_store/features/home/domain/models/product.dart';
 import 'package:markiti_store/features/home/presentation/view/home_view.dart';
+import 'package:markiti_store/features/product_sections/domain/repositories/product_repository.dart';
+import 'package:markiti_store/features/product_sections/domain/use_cases/get_best_for_you_products_use_case.dart';
+import 'package:markiti_store/features/product_sections/domain/use_cases/get_buy_again_products_use_case.dart';
+import 'package:markiti_store/features/product_sections/domain/use_cases/get_popular_products_use_case.dart';
 import 'package:markiti_store/main.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
 
-// Fake Repositories
 class FakePopularRepository implements PopularProductRepository {
   @override
   Future<List<Product>> getPopularProducts() async => [];

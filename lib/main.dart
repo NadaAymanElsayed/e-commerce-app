@@ -4,23 +4,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:markiti_store/firebase_options.dart';
-import 'features/PopularProductPage/data/BestForYouProductRemoteDataSource.dart';
-import 'features/PopularProductPage/data/BuyAgainProductRemoteDataSource.dart';
-import 'features/PopularProductPage/data/PopularProductRemoteDataSource.dart';
-import 'features/PopularProductPage/data/dummy_usecases/dummyUsecases.dart';
-import 'features/PopularProductPage/domain/usecases/GetBestForYouProductsUseCase.dart';
-import 'features/PopularProductPage/domain/usecases/GetBuyAgainProductsUseCase.dart';
-import 'features/PopularProductPage/domain/usecases/getPopulaRProductsUsecase.dart';
-import 'features/PopularProductPage/dummy/repositories/BestForYouProductRepositoryImpl.dart';
-import 'features/PopularProductPage/dummy/repositories/BuyAgainProductRepositoryImpl.dart';
-import 'features/PopularProductPage/dummy/repositories/DummyRepositories.dart';
-import 'features/PopularProductPage/dummy/repositories/PopularProductRepositoryImpl.dart';
-import 'features/PopularProductPage/presentation/cubit/BestForYouProductCubit.dart';
-import 'features/PopularProductPage/presentation/cubit/BuyAgainProductCubit.dart';
-import 'features/PopularProductPage/presentation/cubit/PopularProductCubit.dart';
-import 'features/PopularProductPage/repositories/productRepository.dart';
 import 'features/home/manager/home_cubit/home_cubit.dart';
 import 'features/home/presentation/view/home_view.dart';
+import 'features/product_sections/data/data_source/best_for_you_product_remote_data_source.dart';
+import 'features/product_sections/data/data_source/buy_again_product_remote_data_source.dart';
+import 'features/product_sections/data/data_source/popular_product_remote_data_source.dart';
+import 'features/product_sections/data/repositories_impl/best_for_you_product_repository_impl.dart';
+import 'features/product_sections/data/repositories_impl/buy_again_product_repository_impl.dart';
+import 'features/product_sections/data/repositories_impl/dummy_repositories.dart';
+import 'features/product_sections/data/repositories_impl/popular_product_repository_impl.dart';
+import 'features/product_sections/domain/dummy_usecases/dummy_usecases.dart';
+import 'features/product_sections/domain/repositories/product_repository.dart';
+import 'features/product_sections/domain/use_cases/get_best_for_you_products_use_case.dart';
+import 'features/product_sections/domain/use_cases/get_buy_again_products_use_case.dart';
+import 'features/product_sections/domain/use_cases/get_popular_products_use_case.dart';
+import 'features/product_sections/manager/cubit/best_for_you_product_cubit.dart';
+import 'features/product_sections/manager/cubit/buy_again_product_cubit.dart';
+import 'features/product_sections/manager/cubit/popular_product_cubit.dart';
 
 
 Future<void> main() async {

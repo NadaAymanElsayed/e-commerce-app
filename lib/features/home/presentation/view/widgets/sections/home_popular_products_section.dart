@@ -2,9 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:markiti_store/features/PopularProductPage/presentation/cubit/PopularProductCubit.dart';
 import 'package:markiti_store/features/home/manager/home_cubit/home_cubit.dart';
-import '../../../../../PopularProductPage/presentation/view/popularProduct.dart';
+import '../../../../../product_sections/manager/cubit/popular_product_cubit.dart';
+import '../../../../../product_sections/presentation/view/popular_product.dart';
 import '../horizontal_product_list.dart';
 import '../section_header_widget.dart';
 

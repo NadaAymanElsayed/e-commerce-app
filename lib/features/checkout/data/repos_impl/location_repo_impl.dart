@@ -7,7 +7,7 @@ import 'package:markiti_store/core/utils/geocoding_utils.dart';
 import 'package:markiti_store/core/utils/location_utils.dart';
 import 'package:markiti_store/features/checkout/data/data_sources/location_remote_datasource.dart';
 import 'package:markiti_store/features/checkout/data/data_sources/places_remote_datasource.dart';
-import 'package:markiti_store/features/checkout/domain/repo/location_repo.dart';
+import 'package:markiti_store/features/checkout/domain/repos/location_repo.dart';
 
 class LocationRepoImpl implements LocationRepo {
   LocationRepoImpl({

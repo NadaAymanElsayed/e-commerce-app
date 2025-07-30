@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:markiti_store/core/errors/failures.dart';
-import 'package:markiti_store/features/checkout/domain/repo/location_repo.dart';
+import 'package:markiti_store/features/checkout/domain/repos/location_repo.dart';
 
 class SearchPlaces {
   SearchPlaces(this.locationRepo);

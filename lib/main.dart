@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:markiti_store/core/constants/api/api_constants.dart';
-import 'package:markiti_store/features/checkout/data/repo/location_repo_impl.dart';
+import 'package:markiti_store/features/checkout/data/repos_impl/location_repo_impl.dart';
 import 'features/checkout/data/data_sources/location_remote_datasource.dart';
 import 'features/checkout/data/data_sources/places_remote_datasource.dart';
 import 'features/checkout/domain/use_cases/get_address_from_coordinates.dart';

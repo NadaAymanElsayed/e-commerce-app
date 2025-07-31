@@ -61,7 +61,7 @@ class HomeViewBody extends StatelessWidget {
               onPressed: () {
                 // هنا بننشئ منتج Dummy عشان نضيفه
                 final newProduct = Product(
-                  id: DateTime.now().millisecondsSinceEpoch,
+                  id: DateTime.now().millisecondsSinceEpoch.toString(),
                   title: 'Test New One Again',
                   price: 99.45,
                   imageUrl: 'https://via.placeholder.com/150',
@@ -69,7 +69,7 @@ class HomeViewBody extends StatelessWidget {
                   reviewsCount: 109,
                 );
                 // Add the new product to Firebase using the Cubit
-                context.read<HomeCubit>().addNewProduct(newProduct);
+                context.read<HomeCubit>().addNewProduct(newProduct, 'popular');
               },
               child: const Text('Add Test Product to Firebase'),
             ),

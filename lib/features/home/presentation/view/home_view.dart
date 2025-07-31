@@ -10,28 +10,27 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
-      builder: (context, state) {
-
-        if (state is HomeLoading) {
-          return const Center(child: CircularProgressIndicator());
-
-        } else if (state is HomeError) {
-          return Center(
-            child: Text(
-              'Failed to load home data: ${state.message}',
-              textAlign: TextAlign.center,
-              style: AppTextStyles.bodyLarge.copyWith(color: AppColors.primary),
-            ),
-          );
-
-        } else if (state is HomeSuccess) {
-          return const HomeViewBody();
-
-        } else {
-          return const SizedBox.shrink();
-        }
-      },
+    return Scaffold(
+      body: BlocBuilder<HomeCubit, HomeState>(
+        builder: (context, state) {
+          if (state is HomeLoading) {
+            return const Center(child: CircularProgressIndicator());
+          } else if (state is HomeError) {
+            return Center(
+              child: Text(
+                'Failed to load home data: ${state.message}',
+                textAlign: TextAlign.center,
+                style: AppTextStyles.bodyLarge.copyWith(color: AppColors.primary),
+              ),
+            );
+          } else if (state is HomeSuccess) {
+            return const HomeViewBody();
+          } else {
+            return const SizedBox.shrink();
+          }
+        },
+      ),
     );
   }
+
 }

@@ -1,13 +1,14 @@
 import 'package:equatable/equatable.dart'; // لو هتستخدم equatable للمقارنة بين الـ Objects
 
 class Product extends Equatable {
-  final int id;
+  final String id;
   final String title;
   final double price;
   final String imageUrl;
   final double rating;
   final int reviewsCount;
   final bool isFavorite;
+  final String category;
 
   const Product({
     required this.id,
@@ -17,37 +18,48 @@ class Product extends Equatable {
     required this.rating,
     this.reviewsCount = 0,
     this.isFavorite = false,
+    this.category = '',
   });
+
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
       'title': title,
       'price': price,
-      'image': imageUrl,
+      'imageUrls': [imageUrl], // Consistent with Firestore format
       'rating': rating,
       'reviewsCount': reviewsCount,
       'isFavorite': isFavorite,
+      'categoryId': category,
     };
   }
 
   factory Product.fromFirestore(Map<String, dynamic> data, String id) {
+    final imageList = data['imageUrls'] as List<dynamic>?;
+
     return Product(
-      id: id.hashCode,
-      title: data['title'] as String,
-      price: (data['price'] as num).toDouble(),
-      imageUrl: data['image'] as String,
-      rating: (data['rating'] as num).toDouble(),
-      reviewsCount: data['reviewsCount'] as int,
+      id: id,
+      title: data['title']?.toString() ?? '',
+      price: (data['price'] as num?)?.toDouble() ?? 0.0,
+      imageUrl: (imageList != null && imageList.isNotEmpty)
+          ? imageList.first.toString()
+          : '',
+      rating: (data['rating'] as num?)?.toDouble() ?? 0.0,
+      reviewsCount: data['reviewsCount'] ?? 0,
       isFavorite: data['isFavorite'] ?? false,
+      category: data['categoryId']?.toString() ?? '',
     );
   }
+
   Product copyWith({
-    int? id,
+    String? id,
     String? title,
     double? price,
     String? imageUrl,
     double? rating,
     int? reviewsCount,
     bool? isFavorite,
+    String? category,
   }) {
     return Product(
       id: id ?? this.id,
@@ -57,6 +69,7 @@ class Product extends Equatable {
       rating: rating ?? this.rating,
       reviewsCount: reviewsCount ?? this.reviewsCount,
       isFavorite: isFavorite ?? this.isFavorite,
+      category: category ?? this.category,
     );
   }
 
@@ -69,5 +82,6 @@ class Product extends Equatable {
     rating,
     reviewsCount,
     isFavorite,
+    category,
   ];
 }

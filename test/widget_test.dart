@@ -7,24 +7,70 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:markiti_store/features/home/domain/models/product.dart';
+import 'package:markiti_store/features/home/presentation/view/home_view.dart';
+import 'package:markiti_store/features/product_sections/domain/repositories/product_repository.dart';
+import 'package:markiti_store/features/product_sections/domain/use_cases/get_best_for_you_products_use_case.dart';
+import 'package:markiti_store/features/product_sections/domain/use_cases/get_buy_again_products_use_case.dart';
+import 'package:markiti_store/features/product_sections/domain/use_cases/get_popular_products_use_case.dart';
 import 'package:markiti_store/main.dart';
 
-void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MarketiApp());
+import 'package:flutter_test/flutter_test.dart';
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+class FakePopularRepository implements PopularProductRepository {
+  @override
+  Future<List<Product>> getPopularProducts() async => [];
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+  @override
+  Future<void> addProduct(Product product) {
+    // TODO: implement addProduct
+    throw UnimplementedError();
+  }
 }
+
+class FakeBuyAgainRepository implements BuyAgainProductRepository {
+  @override
+  Future<List<Product>> getBuyAgainProducts() async => [];
+
+  @override
+  Future<void> addProduct(Product product) {
+    // TODO: implement addProduct
+    throw UnimplementedError();
+  }
+}
+
+class FakeBestForYouRepository implements BestForYouProductRepository {
+  @override
+  Future<List<Product>> getBestForYouProducts() async => [];
+
+  @override
+  Future<void> addProduct(Product product) {
+    // TODO: implement addProduct
+    throw UnimplementedError();
+  }
+}
+
+void main() {
+  testWidgets('HomeView loads correctly', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      buildApp(
+        GetPopularProductsUseCase(FakePopularRepository()),
+        GetBuyAgainProductsUseCase(FakeBuyAgainRepository()),
+        GetBestForYouProductsUseCase(FakeBestForYouRepository()),
+        FakePopularRepository(),
+        FakeBuyAgainRepository(),
+        FakeBestForYouRepository(),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HomeView), findsOneWidget);
+
+    expect(find.text('Popular Products'), findsWidgets);
+  });
+
+}
+
+

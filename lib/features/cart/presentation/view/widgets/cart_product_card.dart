@@ -4,11 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../data/models/cart_product_model.dart';
 import '../../../manager/cart_cubit/cart_cubit.dart';
 
-class CartProductItem extends StatelessWidget {
+class CartProductCard extends StatelessWidget {
   final CartProductModel product;
   final int quantity;
 
-  const CartProductItem({
+  const CartProductCard({
     super.key,
     required this.product,
     required this.quantity,
@@ -32,9 +32,23 @@ class CartProductItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(product.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+                  Row(
+                    children: [
+                      Text(product.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      Spacer(),
+                      Icon(Icons.favorite_border),
+
+                    ],
+                  ),
                   const SizedBox(height: 4),
-                  Text('${product.price.toStringAsFixed(2)} \$'),
+                  Row(
+                    children: [
+                      Text('${product.price.toStringAsFixed(2)} \$'),
+                      Spacer(),
+                      Icon(Icons.star, size: 16, color: Colors.amber),
+                      Text(product.rating.toString()),
+                    ],
+                  ),
                   const SizedBox(height: 8),
                   Row(
                     children: [

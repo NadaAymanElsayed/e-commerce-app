@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:markiti_store/features/auth/login/presentation/view/login.dart';
+
 import '../../features/home_layout/presentation/view/home_layout_view.dart';
 
 abstract class AppRoutes {
@@ -16,7 +18,7 @@ abstract class AppRoutes {
 }
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: AppRoutes.splash,
+  initialLocation: AppRoutes.login,
   routes: [
     GoRoute(
       path: AppRoutes.splash,
@@ -78,11 +80,11 @@ final GoRouter appRouter = GoRouter(
         ),
       ],
     ),
-    // GoRoute(
-    //   path: AppRoutes.login,
-    //   name: AppRoutes.login,
-    //   builder: (context, state) => const LoginView(),
-    // ),
+     GoRoute(
+       path: AppRoutes.login,
+       name: AppRoutes.login,
+       builder: (context, state) => const LoginScreen(),
+     ),
     // GoRoute(
     //   path: AppRoutes.login,
     //   name: AppRoutes.login,

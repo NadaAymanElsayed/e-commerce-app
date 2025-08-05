@@ -31,6 +31,8 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders.put("facebookAppId", "1462964278171593")
+        manifestPlaceholders.put("facebookClientToken", "bc7c59f9aed69312031d7d284c94cf14")
     }
 
     buildTypes {

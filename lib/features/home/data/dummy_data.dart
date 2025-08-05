@@ -3,7 +3,7 @@ import '../domain/models/product.dart';
 
 final List<Product> dummyProducts = [
   Product(
-    id: 1,
+    id: "1",
     title: 'Advanced Smart Watch with Heart Rate Monitor',
     price: 99.99,
     imageUrl:
@@ -13,7 +13,7 @@ final List<Product> dummyProducts = [
     isFavorite: true,
   ),
   Product(
-    id: 2,
+    id: "2",
     title: 'Apple Iphone 11 Pro Max - Iphone 11 Pro Max',
     price: 199.99,
     imageUrl:
@@ -22,7 +22,7 @@ final List<Product> dummyProducts = [
     reviewsCount: 85,
   ),
   Product(
-    id: 3,
+    id: "3",
     title:
     'Wireless speaker JBL Charge 2+ Loudspeaker JBL Flip 3, bluetooth, blue',
     price: 59.99,
@@ -32,7 +32,7 @@ final List<Product> dummyProducts = [
     reviewsCount: 210,
   ),
   Product(
-    id: 4,
+    id: "4",
     title: 'Office Chair On Tranparent, Revolving Chair, Move Able Chair',
     price: 249.99,
     imageUrl:
@@ -41,7 +41,7 @@ final List<Product> dummyProducts = [
     reviewsCount: 60,
   ),
   Product(
-    id: 5,
+    id: "5",
     title: 'Professional Gaming Mouse with RGB Lighting',
     price: 49.99,
     imageUrl:
@@ -50,7 +50,7 @@ final List<Product> dummyProducts = [
     reviewsCount: 155,
   ),
   Product(
-    id: 6,
+    id: "6",
     title: '4K Ultra HD Monitor for Gaming and Design',
     price: 349.99,
     imageUrl:
@@ -59,7 +59,7 @@ final List<Product> dummyProducts = [
     reviewsCount: 95,
   ),
   Product(
-    id: 7,
+    id: "7",
     title: 'Stylish Backpack for Laptops and Travel',
     price: 79.99,
     imageUrl:
@@ -68,7 +68,7 @@ final List<Product> dummyProducts = [
     reviewsCount: 70,
   ),
   Product(
-    id: 8,
+    id: "8",
     title: 'Compact Digital Camera with Zoom Lens',
     price: 299.99,
     imageUrl:
@@ -77,7 +77,7 @@ final List<Product> dummyProducts = [
     reviewsCount: 45,
   ),
   Product(
-    id: 9,
+    id: "9",
     title: 'Premium Coffee Maker with Grinder',
     price: 129.99,
     imageUrl:

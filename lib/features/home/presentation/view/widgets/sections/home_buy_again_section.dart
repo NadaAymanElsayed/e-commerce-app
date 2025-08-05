@@ -1,8 +1,7 @@
-import 'package:flutter/foundation.dart';
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:markiti_store/features/home/data/dummy_data.dart';
+import '../../../../../product_sections/presentation/view/buy_again_page.dart';
 import '../horizontal_product_list.dart';
 import '../section_header_widget.dart';
 
@@ -19,10 +18,10 @@ class HomeBuyAgainSection extends StatelessWidget {
           child: SectionHeaderWidget(
             title: 'Buy Again',
             onSeeAllPressed: () {
-              if (kDebugMode) {
-                print('See all buy again products pressed!');
-              }
-              log('See all buy again products pressed!');
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const BuyAgainPage()),
+              );
             },
           ),
         ),

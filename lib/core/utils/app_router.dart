@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:markiti_store/features/auth/login/presentation/view/login.dart';
 
 import '../../features/home_layout/presentation/view/home_layout_view.dart';
-//import '../../features/splash/presentation/view/splash_view.dart';
 
 abstract class AppRoutes {
   static const String splash = '/splash';

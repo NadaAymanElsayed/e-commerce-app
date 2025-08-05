@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:markiti_store/features/home/manager/home_cubit/home_cubit.dart';
+import '../../../../../product_sections/presentation/view/best_for_you_page.dart';
 import '../horizontal_product_list.dart';
 import '../section_header_widget.dart';
 
@@ -14,7 +15,7 @@ class HomeBestForYouSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) =>
-          current is HomeSuccess ||
+      current is HomeSuccess ||
           current is HomeLoading ||
           current is HomeError,
       builder: (context, state) {
@@ -25,7 +26,12 @@ class HomeBestForYouSection extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: SectionHeaderWidget(
                   title: 'Best for you',
-                  onSeeAllPressed: () {},
+                  onSeeAllPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const BestForYouPage()),
+                    );
+                  },
                 ),
               ),
               SizedBox(height: 15.h),
